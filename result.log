@@ -1,0 +1,36 @@
+[studio] stage 1/4: narration
+[tts] engine: qwen3
+[0;93m2026-12-07 19:12:41.096987629 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[tts] loading Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice on CPU
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:00<00:00,  5.36it/s]Fetching 4 files: 100%|██████████| 4/4 [00:04<00:00,  1.10s/it]Fetching 4 files: 100%|██████████| 4/4 [00:04<00:00,  1.10s/it]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 1/6 -> 21.0s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 2/6 -> 6.6s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 3/6 -> 11.0s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 4/6 -> 6.2s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 5/6 -> 6.6s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 6/6 -> 8.4s
+[studio] stage 2/4: timeline, captions, sound design
+[studio] composing music (calm)
+[studio] done in 325.8s -> /home/runner/work/ai-video-studio/ai-video-studio/result
+{
+  "title": "Why Is the Sky Blue?",
+  "outdir": "/home/runner/work/ai-video-studio/ai-video-studio/result",
+  "duration": 59.5,
+  "engine": "qwen3",
+  "narration_wav": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.wav",
+  "narration_mp3": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.mp3",
+  "soundtrack": "/home/runner/work/ai-video-studio/ai-video-studio/result/soundtrack.wav",
+  "subtitles": "/home/runner/work/ai-video-studio/ai-video-studio/result/subtitles.srt",
+  "seconds": 325.8
+}

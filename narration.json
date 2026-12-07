@@ -1,0 +1,81 @@
+{
+  "engine": "qwen3",
+  "voice": {
+    "engine": "qwen3",
+    "reference": null,
+    "reference_text": null,
+    "speaker": "Ryan",
+    "instruct": "Warm, curious science narrator.",
+    "language": "English",
+    "model_size": "0.6B",
+    "kokoro_voice": "am_michael",
+    "speed": 1.0,
+    "seed": 1234
+  },
+  "sample_rate": 48000,
+  "duration": 56.906,
+  "chunks": 6,
+  "seconds_to_generate": 324.2,
+  "wav": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.wav",
+  "mp3": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.mp3",
+  "scenes": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "chunks": [
+        {
+          "text": "Look up on a clear day and the sky is a deep, bright blue.",
+          "start": 0.0,
+          "end": 20.172
+        },
+        {
+          "text": "But sunlight is white. So where does the blue come from?",
+          "start": 20.452,
+          "end": 26.23
+        }
+      ],
+      "end": 26.23
+    },
+    {
+      "index": 1,
+      "start": 26.779666666666667,
+      "chunks": [
+        {
+          "text": "Sunlight is a mix of every colour. As it enters the air, it bumps into tiny gas molecules, and those molecules scatter some of the light in every direction.",
+          "start": 26.78,
+          "end": 36.945
+        }
+      ],
+      "end": 36.945
+    },
+    {
+      "index": 2,
+      "start": 37.49525,
+      "chunks": [
+        {
+          "text": "Short blue waves scatter far more than long red waves.",
+          "start": 37.495,
+          "end": 42.831
+        },
+        {
+          "text": "In fact, blue light is scattered about five times more strongly than red.",
+          "start": 43.111,
+          "end": 48.776
+        }
+      ],
+      "end": 48.776
+    },
+    {
+      "index": 3,
+      "start": 49.32583333333333,
+      "chunks": [
+        {
+          "text": "So the next time you look up, you are seeing sunlight that has been bounced around the sky, just for you.",
+          "start": 49.326,
+          "end": 56.906
+        }
+      ],
+      "end": 56.906
+    }
+  ]
+}
