@@ -40,12 +40,17 @@ your voice. Keep the repo **private** if you upload it.
 
 | Engine | Where it runs | Cost | Cloning | Notes |
 |---|---|---|---|---|
-| `qwen3` | GitHub Actions runner (CPU) or any session that can reach Hugging Face | Free | ✅ | Primary. 0.6B by default (`model_size: "1.7B"` for best quality, slower) |
+| `qwen3` | GitHub Actions runner (CPU) or any session that can reach Hugging Face | Free | ✅ | Primary. **Verified**: a 44 s video took ~6 min on the runner, render included. 0.6B by default (`model_size: "1.7B"` for best quality, slower) |
 | `qwen3-space` | Hugging Face ZeroGPU Space | Free, daily GPU quota | ✅ | Set `HF_TOKEN` secret for a bigger quota. Endpoint auto-discovered |
 | `qwen3-remote` | Your own GPU endpoint (`cloud/modal_qwen3_tts.py`) | **Paid beyond free credits** | ✅ | Fastest. Not deployed; only if you choose to |
 | `kokoro` | Anywhere (CPU, ~4× faster than real time) | Free | ❌ | Fallback when Hugging Face is blocked. Apache-2.0 |
 
 `auto` picks: `qwen3-remote` if `QWEN_TTS_ENDPOINT` is set → `qwen3` if Hugging Face is reachable → `kokoro`.
+
+Quality control: autoregressive TTS sometimes "runs away" into babble. Every chunk is length-capped,
+checked against its word count, and (where Whisper can be downloaded, e.g. on the runner) transcribed and
+compared with the script. Failing chunks are regenerated with a new seed (up to 4 tries). The per-chunk
+report is saved in `narration.json`.
 
 Long scripts: narration is split at sentence boundaries into chunks of ≤ 280 characters (long sentences at
 commas, short ones merged), each chunk is loudness-matched, and chunks are joined with natural pauses.
