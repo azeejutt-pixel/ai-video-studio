@@ -47,16 +47,23 @@ jobs:
       - name: Resolve job
         id: cfg
         shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          IN_SCRIPT: ${{ inputs.quick_script }}
+          IN_JOB: ${{ inputs.job }}
+          IN_MODE: ${{ inputs.mode }}
+          IN_ENGINE: ${{ inputs.engine }}
+          RUN_ID: ${{ github.run_id }}
         run: |
           mkdir -p .cloud
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            if [ -n "${{ inputs.quick_script }}" ]; then
-              python3 scripts/quick_job.py "${{ inputs.quick_script }}" > .cloud/job.json
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            if [ -n "$IN_SCRIPT" ]; then
+              python3 scripts/quick_job.py "$IN_SCRIPT" > .cloud/job.json
             else
-              cp "${{ inputs.job }}" .cloud/job.json
+              cp -- "$IN_JOB" .cloud/job.json
             fi
-            echo "{\"mode\": \"${{ inputs.mode }}\", \"id\": \"run-${{ github.run_id }}\"}" > .cloud/config.json
-            echo "engine=${{ inputs.engine }}" >> "$GITHUB_OUTPUT"
+            python3 -c "import json,os;print(json.dumps({'mode':os.environ['IN_MODE'],'id':'run-'+os.environ['RUN_ID']}))" > .cloud/config.json
+            echo "engine=$IN_ENGINE" >> "$GITHUB_OUTPUT"
           else
             echo "engine=" >> "$GITHUB_OUTPUT"
           fi

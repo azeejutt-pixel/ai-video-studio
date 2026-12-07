@@ -187,7 +187,7 @@ def mux(video: Path, soundtrack: Path, out: Path) -> None:
 def produce(job: dict, outdir: Path | None = None, skip_render: bool = False) -> dict:
     t0 = time.time()
     title = job.get("title", "Untitled")
-    outdir = outdir or ROOT / "output" / slugify(title)
+    outdir = Path(outdir or ROOT / "output" / slugify(title)).resolve()
     outdir.mkdir(parents=True, exist_ok=True)
     (outdir / "job.json").write_text(json.dumps(job, indent=2))
 
@@ -197,8 +197,10 @@ def produce(job: dict, outdir: Path | None = None, skip_render: bool = False) ->
         narr = json.loads((src / "narration.json").read_text())
         if len(narr["scenes"]) != len(job["scenes"]):
             raise ValueError(f"narration in {src} has {len(narr['scenes'])} scenes, job has {len(job['scenes'])}")
-        narr["wav"] = str(src / "narration.wav")
-        narr["mp3"] = str(src / "narration.mp3")
+        for ext in ("wav", "mp3", "json"):
+            if (src / f"narration.{ext}").resolve() != (outdir / f"narration.{ext}"):
+                shutil.copy(src / f"narration.{ext}", outdir / f"narration.{ext}")
+        narr["wav"], narr["mp3"] = str(outdir / "narration.wav"), str(outdir / "narration.mp3")
         log(f"stage 1/4: reusing {narr['engine']} narration from {src}")
     else:
         log("stage 1/4: narration")
