@@ -86,8 +86,17 @@ class Engine:
     name = "base"
     sample_rate = 24000
 
-    def synth(self, chunks: list[str]) -> list[np.ndarray]:
+    deterministic = False  # True when re-running with a new seed cannot change the output
+
+    def synth(self, chunks: list[str], seed_offset: int = 0) -> list[np.ndarray]:
         raise NotImplementedError
+
+
+def max_tokens_for(text: str, codec_hz: int = 12) -> int:
+    """Cap generation at the length of a slow (~95 wpm) reading plus 2 s, so a
+    runaway generation cannot babble on for long."""
+    words = max(1, len(text.split()))
+    return int(codec_hz * (words / 1.6 + 2.0))
 
 
 # --------------------------------------------------------------------------- Qwen3 local
@@ -116,17 +125,18 @@ class Qwen3Local(Engine):
                 self.prompt = self.model.create_voice_clone_prompt(ref_audio=ref, x_vector_only_mode=True)
             _log("voice-clone prompt built once; reused for every chunk (consistent identity)")
 
-    def synth(self, chunks: list[str]) -> list[np.ndarray]:
+    def synth(self, chunks: list[str], seed_offset: int = 0) -> list[np.ndarray]:
         import torch
 
         out = []
         for i, text in enumerate(chunks):
-            torch.manual_seed(self.spec.seed + i)
+            torch.manual_seed(self.spec.seed + i + seed_offset)
+            cap = {"max_new_tokens": max_tokens_for(text)}
             if self.clone:
-                wavs, sr = self.model.generate_voice_clone(text=text, language=self.spec.language, voice_clone_prompt=self.prompt)
+                wavs, sr = self.model.generate_voice_clone(text=text, language=self.spec.language, voice_clone_prompt=self.prompt, **cap)
             else:
                 wavs, sr = self.model.generate_custom_voice(
-                    text=text, language=self.spec.language, speaker=self.spec.speaker, instruct=self.spec.instruct or ""
+                    text=text, language=self.spec.language, speaker=self.spec.speaker, instruct=self.spec.instruct or "", **cap
                 )
             self.sample_rate = sr
             out.append(np.asarray(wavs[0], dtype=np.float32))
@@ -148,7 +158,7 @@ class Qwen3Remote(Engine):
             ref = Path(spec.reference) if Path(spec.reference).is_absolute() else ROOT / spec.reference
             self.ref_b64 = base64.b64encode(ref.read_bytes()).decode()
 
-    def synth(self, chunks: list[str]) -> list[np.ndarray]:
+    def synth(self, chunks: list[str], seed_offset: int = 0) -> list[np.ndarray]:
         import json
         import urllib.request
 
@@ -160,7 +170,7 @@ class Qwen3Remote(Engine):
             "ref_audio_b64": self.ref_b64,
             "ref_text": self.spec.reference_text,
             "model_size": self.spec.model_size,
-            "seed": self.spec.seed,
+            "seed": self.spec.seed + seed_offset,
         }
         req = urllib.request.Request(self.url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
         token = os.environ.get("QWEN_TTS_TOKEN")
@@ -226,7 +236,7 @@ class Qwen3Space(Engine):
                 kw[key] = self.spec.instruct or ""
         return kw
 
-    def synth(self, chunks: list[str]) -> list[np.ndarray]:
+    def synth(self, chunks: list[str], seed_offset: int = 0) -> list[np.ndarray]:
         out = []
         for i, text in enumerate(chunks):
             res = self.client.predict(api_name=self.endpoint, **self._args(text))
@@ -243,6 +253,7 @@ class Qwen3Space(Engine):
 # --------------------------------------------------------------------------- Kokoro fallback
 class Kokoro(Engine):
     name = "kokoro"
+    deterministic = True
 
     def __init__(self, spec: VoiceSpec):
         from kokoro_onnx import Kokoro as K
@@ -255,7 +266,7 @@ class Kokoro(Engine):
         if spec.reference:
             _log("NOTE: Kokoro cannot clone voices; using preset voice " + spec.kokoro_voice)
 
-    def synth(self, chunks: list[str]) -> list[np.ndarray]:
+    def synth(self, chunks: list[str], seed_offset: int = 0) -> list[np.ndarray]:
         out = []
         for i, text in enumerate(chunks):
             audio, sr = self.k.create(text, voice=self.spec.kokoro_voice, speed=self.spec.speed, lang="en-us")
