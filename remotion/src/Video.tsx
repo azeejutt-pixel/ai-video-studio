@@ -26,21 +26,22 @@ const presentation = (t: SceneProps["transition"], i: number) => {
 
 const Captions: React.FC<{ pages: CaptionPage[]; accent: string }> = ({ pages, accent }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const tall = height > width;
   const page = pages.find((p) => frame >= p.start && frame < p.end);
   if (!page) return null;
   const pin = spring({ frame: frame - page.start, fps, config: { damping: 18 }, durationInFrames: 10 });
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 70 }}>
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: tall ? 400 : 70 }}>
       <div
         style={{
-          maxWidth: 1500,
+          maxWidth: tall ? 960 : 1500,
           padding: "18px 36px",
           borderRadius: 22,
           background: "rgba(5,8,20,0.72)",
           fontFamily: "Inter, sans-serif",
           fontWeight: 600,
-          fontSize: 48,
+          fontSize: tall ? 56 : 48,
           lineHeight: 1.3,
           textAlign: "center",
           color: "white",

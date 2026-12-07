@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { Icon } from "./Icons";
+import { Diagram } from "./Aviation";
 import { SceneProps, Theme } from "./types";
 
 const HEAD = "Montserrat, Inter, sans-serif";
@@ -276,6 +277,7 @@ const MAP: Record<string, React.FC<{ v: any; ctx: Ctx }>> = {
   chart: Chart,
   icons: Icons,
   outro: Outro,
+  diagram: Diagram,
 };
 
 export const Scene: React.FC<{ scene: SceneProps; theme: Theme }> = ({ scene, theme }) => {

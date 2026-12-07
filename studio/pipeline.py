@@ -3,6 +3,7 @@
 Job file schema (see jobs/example.json):
 {
   "title": "...",
+  "format": "landscape" | "vertical" (1080x1920 reel/short),
   "theme": "midnight" | "sunset" | "ocean" | "forest" | "mono" | {bg1,bg2,accent,accent2,text,muted},
   "voice": {"engine": "auto", "reference": "voices/me.wav", "reference_text": "...", ...},
   "music": {"mood": "calm|upbeat|inspiring|dramatic|tech|none", "volume": 0.16},
@@ -211,11 +212,12 @@ def produce(job: dict, outdir: Path | None = None, skip_render: bool = False) ->
     captions = build_captions(narr)
     write_srt(captions, outdir / "subtitles.srt")
     theme = job.get("theme", "midnight")
+    width, height = (1080, 1920) if job.get("format") in ("vertical", "reel", "9:16") else (1920, 1080)
     props = {
         "title": title,
         "fps": FPS,
-        "width": 1920,
-        "height": 1080,
+        "width": width,
+        "height": height,
         "durationInFrames": total,
         "transitionFrames": TRANS,
         "theme": THEMES.get(theme, THEMES["midnight"]) if isinstance(theme, str) else theme,
@@ -229,7 +231,7 @@ def produce(job: dict, outdir: Path | None = None, skip_render: bool = False) ->
 
     result = {"title": title, "outdir": str(outdir), "duration": round(total / FPS, 2), "engine": narr["engine"], "narration_wav": narr["wav"], "narration_mp3": narr["mp3"], "soundtrack": str(soundtrack), "subtitles": str(outdir / "subtitles.srt")}
     if not skip_render:
-        log(f"stage 3/4: rendering {total} frames at 1920x1080")
+        log(f"stage 3/4: rendering {total} frames at {width}x{height}")
         silent = outdir / "video_silent.mp4"
         render(props_path, silent)
         log("stage 4/4: muxing audio")
