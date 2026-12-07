@@ -1,17 +1,15 @@
 # Runs the studio on a free GitHub-hosted runner, which can reach Hugging Face
 # and therefore run real Qwen3-TTS (on CPU; no paid GPU involved).
 #
-# Triggers:
-#  * push to cloud-jobs/<id>  - sent by Claude via scripts/cloud.py; results are
-#                                pushed back to cloud-results/<id> for Claude to pull.
-#  * workflow_dispatch         - the "Run workflow" form (works in a phone browser);
-#                                results are published as a GitHub Release you can
-#                                open and play on the phone.
+# Started with workflow_dispatch in two ways:
+#  * by Claude (scripts/cloud.py): it pushes the job to a cloud-jobs/<id> branch and
+#    starts the workflow on that branch; results are pushed to cloud-results/<id>.
+#  * by you: Actions > cloud-job > Run workflow (works in a phone browser) on main;
+#    results are published as a GitHub Release you can play on the phone.
+# (Push triggers proved unreliable for these branches, so they are not used.)
 name: cloud-job
 
 on:
-  push:
-    branches: ["cloud-jobs/**"]
   workflow_dispatch:
     inputs:
       job:
@@ -56,7 +54,11 @@ jobs:
           RUN_ID: ${{ github.run_id }}
         run: |
           mkdir -p .cloud
-          if [ "$EVENT" = "workflow_dispatch" ]; then
+          if [ -f .cloud/config.json ] && [[ "$GITHUB_REF" == refs/heads/cloud-jobs/* ]]; then
+            echo "kind=claude" >> "$GITHUB_OUTPUT"   # job + config were pushed by scripts/cloud.py
+            echo "engine=" >> "$GITHUB_OUTPUT"
+          else
+            echo "kind=phone" >> "$GITHUB_OUTPUT"
             if [ -n "$IN_SCRIPT" ]; then
               python3 scripts/quick_job.py "$IN_SCRIPT" > .cloud/job.json
             else
@@ -64,8 +66,6 @@ jobs:
             fi
             python3 -c "import json,os;print(json.dumps({'mode':os.environ['IN_MODE'],'id':'run-'+os.environ['RUN_ID']}))" > .cloud/config.json
             echo "engine=$IN_ENGINE" >> "$GITHUB_OUTPUT"
-          else
-            echo "engine=" >> "$GITHUB_OUTPUT"
           fi
           echo "mode=$(python3 -c "import json;print(json.load(open('.cloud/config.json'))['mode'])")" >> "$GITHUB_OUTPUT"
           echo "id=$(python3 -c "import json;print(json.load(open('.cloud/config.json'))['id'])")" >> "$GITHUB_OUTPUT"
@@ -117,7 +117,7 @@ jobs:
           rm -f result/video_silent.mp4
 
       - name: Push results for Claude (cloud-results/<id>)
-        if: always() && github.event_name == 'push'
+        if: always() && steps.cfg.outputs.kind == 'claude'
         run: |
           cd result
           git init -q -b r && git config user.name studio-bot && git config user.email studio-bot@users.noreply.github.com
@@ -126,7 +126,7 @@ jobs:
           cd .. && git push -q origin --delete "${GITHUB_REF#refs/heads/}" || true
 
       - name: Publish release (phone-friendly download)
-        if: success() && github.event_name == 'workflow_dispatch'
+        if: success() && steps.cfg.outputs.kind == 'phone'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           TITLE=$(python3 -c "import json;print(json.load(open('.cloud/job.json')).get('title','video'))")

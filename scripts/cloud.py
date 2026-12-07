@@ -3,10 +3,10 @@
 
 Why: some sessions cannot reach Hugging Face (where Qwen3-TTS weights live).
 GitHub's runners can. This script pushes the job to a ``cloud-jobs/<id>``
-branch (which triggers .github/workflows/cloud-job.yml), waits for the runner
+branch, starts .github/workflows/cloud-job.yml on it, waits for the runner
 to push ``cloud-results/<id>``, and copies the files into output/<id>/.
 
-Only git is used (works through the session's git proxy, no API token needed).
+Uses git (through the session's git proxy) plus one `gh api` call to start the workflow.
 
   python3 scripts/cloud.py jobs/my.json --mode voice   # Qwen3 narration only
   python3 scripts/cloud.py jobs/my.json --mode video   # full MP4 rendered on the runner
@@ -63,6 +63,11 @@ def main() -> int:
     branch = f"cloud-jobs/{jid}"
     log(f"pushing {branch}")
     git("push", a.remote, f"{commit}:refs/heads/{branch}")
+    # Start the workflow on that branch (GitHub's push trigger proved unreliable).
+    url = git("remote", "get-url", a.remote)
+    slug = url.rstrip("/").removesuffix(".git").split("github.com/")[-1]
+    log(f"starting workflow on {slug}@{branch}")
+    subprocess.run(["gh", "api", "-X", "POST", f"repos/{slug}/actions/workflows/cloud-job.yml/dispatches", "-f", f"ref={branch}"], check=True, capture_output=True)
 
     result_ref = f"refs/heads/cloud-results/{jid}"
     deadline = time.time() + a.timeout * 60
