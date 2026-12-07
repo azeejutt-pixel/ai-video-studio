@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "run": "https://github.com/azeejutt-pixel/ai-video-studio/actions/runs/47902939154",
+  "title": "Why Is the Sky Blue?",
+  "outdir": "/home/runner/work/ai-video-studio/ai-video-studio/result",
+  "duration": 44.23,
+  "engine": "qwen3",
+  "narration_wav": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.wav",
+  "narration_mp3": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.mp3",
+  "soundtrack": "/home/runner/work/ai-video-studio/ai-video-studio/result/soundtrack.wav",
+  "subtitles": "/home/runner/work/ai-video-studio/ai-video-studio/result/subtitles.srt",
+  "video": "/home/runner/work/ai-video-studio/ai-video-studio/result/video.mp4",
+  "thumbnail": "/home/runner/work/ai-video-studio/ai-video-studio/result/thumbnail.jpg",
+  "seconds": 405.2
+}
