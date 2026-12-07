@@ -1,0 +1,71 @@
+1
+00:00:00,800 --> 00:00:02,900
+Look up on a clear day and
+
+2
+00:00:02,900 --> 00:00:04,600
+the sky is a deep,
+
+3
+00:00:04,600 --> 00:00:05,966
+bright blue.
+
+4
+00:00:06,000 --> 00:00:08,333
+But sunlight is white.
+
+5
+00:00:08,333 --> 00:00:12,033
+So where does the blue come from?
+
+6
+00:00:12,333 --> 00:00:14,633
+Sunlight is a mix of every colour.
+
+7
+00:00:14,633 --> 00:00:16,166
+As it enters the air,
+
+8
+00:00:16,166 --> 00:00:18,366
+it bumps into tiny gas molecules,
+
+9
+00:00:18,366 --> 00:00:20,800
+and those molecules scatter some of the
+
+10
+00:00:20,800 --> 00:00:22,766
+light in every direction.
+
+11
+00:00:23,033 --> 00:00:26,633
+Short blue waves scatter far more than
+
+12
+00:00:26,633 --> 00:00:28,633
+long red waves.
+
+13
+00:00:28,666 --> 00:00:31,633
+In fact, blue light is scattered about
+
+14
+00:00:31,633 --> 00:00:34,600
+five times more strongly than red.
+
+15
+00:00:34,866 --> 00:00:37,100
+So the next time you look up,
+
+16
+00:00:37,100 --> 00:00:39,600
+you are seeing sunlight that has been
+
+17
+00:00:39,600 --> 00:00:41,333
+bounced around the sky,
+
+18
+00:00:41,333 --> 00:00:42,700
+just for you.

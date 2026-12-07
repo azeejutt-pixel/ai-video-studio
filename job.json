@@ -1,0 +1,52 @@
+{
+  "title": "Why Is the Sky Blue?",
+  "theme": "ocean",
+  "music": {
+    "mood": "calm"
+  },
+  "voice": {
+    "engine": "qwen3",
+    "speaker": "Ryan",
+    "instruct": "Warm, curious science narrator.",
+    "model_size": "0.6B"
+  },
+  "scenes": [
+    {
+      "narration": "Look up on a clear day and the sky is a deep, bright blue. But sunlight is white. So where does the blue come from?",
+      "visual": {
+        "type": "title",
+        "kicker": "Everyday science",
+        "title": "Why Is the Sky Blue?"
+      }
+    },
+    {
+      "narration": "Sunlight is a mix of every colour. As it enters the air, it bumps into tiny gas molecules, and those molecules scatter some of the light in every direction.",
+      "visual": {
+        "type": "steps",
+        "heading": "What happens to sunlight",
+        "steps": [
+          "White light",
+          "Hits air",
+          "Scatters"
+        ]
+      }
+    },
+    {
+      "narration": "Short blue waves scatter far more than long red waves. In fact, blue light is scattered about five times more strongly than red.",
+      "visual": {
+        "type": "stat",
+        "value": 5,
+        "suffix": "x",
+        "label": "More scattering for blue than red"
+      }
+    },
+    {
+      "narration": "So the next time you look up, you are seeing sunlight that has been bounced around the sky, just for you.",
+      "visual": {
+        "type": "outro",
+        "title": "Scattered light, blue sky.",
+        "subtitle": "Thanks for watching"
+      }
+    }
+  ]
+}

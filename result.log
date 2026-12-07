@@ -1,0 +1,97 @@
+[studio] stage 1/4: narration
+[tts] engine: qwen3
+[0;93m2026-12-07 19:35:37.589978250 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[tts] loading Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice on CPU
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:04<00:00,  1.01s/it]Fetching 4 files: 100%|██████████| 4/4 [00:04<00:00,  1.01s/it]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 1/6 -> 10.2s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 2/6 -> 6.6s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 3/6 -> 11.0s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 4/6 -> 6.2s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 5/6 -> 6.6s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 6/6 -> 8.4s
+[qc] Whisper base.en loaded for transcription checks
+[qc] chunk 1 failed QC (9.86s vs ~5.6s, wer=1.0); retry 2/4
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 1/1 -> 5.8s
+[studio] stage 2/4: timeline, captions, sound design
+[studio] composing music (calm)
+[studio] stage 3/4: rendering 1327 frames at 1920x1080
+Downloading from: https://remotion.media/chromium-headless-shell-linux-x64-158.0.8127.2.zip?clear
+Downloading Chrome Headless Shell https://www.remotion.dev/chrome-headless-shell
+Customize this behavior by adding a onBrowserDownload function to selectComposition().
+Downloading Chrome Headless Shell - 9.5 Mb/102.5 Mb
+Downloading Chrome Headless Shell - 19.1 Mb/102.5 Mb
+Downloading Chrome Headless Shell - 28.6 Mb/102.5 Mb
+Downloading Chrome Headless Shell - 38.2 Mb/102.5 Mb
+Downloading Chrome Headless Shell - 47.7 Mb/102.5 Mb
+Downloading Chrome Headless Shell - 57.3 Mb/102.5 Mb
+Downloading Chrome Headless Shell - 66.8 Mb/102.5 Mb
+Downloading Chrome Headless Shell - 76.4 Mb/102.5 Mb
+Downloading Chrome Headless Shell - 85.9 Mb/102.5 Mb
+Downloading Chrome Headless Shell - 95.5 Mb/102.5 Mb
+Downloading Chrome Headless Shell - 102.5 Mb/102.5 Mb
+render 0%
+render 10%
+render 20%
+render 30%
+render 40%
+render 50%
+render 60%
+render 70%
+render 80%
+render 90%
+render 100%
+video -> /home/runner/work/ai-video-studio/ai-video-studio/result/video_silent.mp4
+[studio] stage 4/4: muxing audio
+[studio] done in 368.7s -> /home/runner/work/ai-video-studio/ai-video-studio/result
+{
+  "title": "Why Is the Sky Blue?",
+  "outdir": "/home/runner/work/ai-video-studio/ai-video-studio/result",
+  "duration": 44.23,
+  "engine": "qwen3",
+  "narration_wav": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.wav",
+  "narration_mp3": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.mp3",
+  "soundtrack": "/home/runner/work/ai-video-studio/ai-video-studio/result/soundtrack.wav",
+  "subtitles": "/home/runner/work/ai-video-studio/ai-video-studio/result/subtitles.srt",
+  "video": "/home/runner/work/ai-video-studio/ai-video-studio/result/video.mp4",
+  "thumbnail": "/home/runner/work/ai-video-studio/ai-video-studio/result/thumbnail.jpg",
+  "seconds": 368.7,
+  "verify": {
+    "file": "/home/runner/work/ai-video-studio/ai-video-studio/result/video.mp4",
+    "size_mb": 10.51,
+    "duration": 44.233333,
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "30/1",
+      "duration": "44.233333"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "r_frame_rate": "0/0",
+      "duration": "44.233000"
+    },
+    "checks": {
+      "1080p": true,
+      "h264": true,
+      "has_audio": true,
+      "av_length_match": true
+    },
+    "ok": true
+  }
+}

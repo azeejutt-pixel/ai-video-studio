@@ -1,0 +1,142 @@
+{
+  "engine": "qwen3",
+  "voice": {
+    "engine": "qwen3",
+    "reference": null,
+    "reference_text": null,
+    "speaker": "Ryan",
+    "instruct": "Warm, curious science narrator.",
+    "language": "English",
+    "model_size": "0.6B",
+    "kokoro_voice": "am_michael",
+    "speed": 1.0,
+    "seed": 1234
+  },
+  "sample_rate": 48000,
+  "duration": 41.648,
+  "chunks": 6,
+  "qc_passed": 6,
+  "seconds_to_generate": 264.5,
+  "wav": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.wav",
+  "mp3": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.mp3",
+  "scenes": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "chunks": [
+        {
+          "text": "Look up on a clear day and the sky is a deep, bright blue.",
+          "start": 0.0,
+          "end": 4.915,
+          "qc": {
+            "seconds": 4.91,
+            "expected": 5.6,
+            "duration_ok": true,
+            "transcript": "Look up on a clear day and the sky is a deep bright blue.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.12240327380952377,
+            "attempts": 2
+          }
+        },
+        {
+          "text": "But sunlight is white. So where does the blue come from?",
+          "start": 5.195,
+          "end": 10.972,
+          "qc": {
+            "seconds": 5.78,
+            "expected": 4.4,
+            "duration_ok": true,
+            "transcript": "But sunlight is white. So where does the blue come from?",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.3130397727272727,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 10.972
+    },
+    {
+      "index": 1,
+      "start": 11.521916666666668,
+      "chunks": [
+        {
+          "text": "Sunlight is a mix of every colour. As it enters the air, it bumps into tiny gas molecules, and those molecules scatter some of the light in every direction.",
+          "start": 11.522,
+          "end": 21.688,
+          "qc": {
+            "seconds": 10.17,
+            "expected": 11.6,
+            "duration_ok": true,
+            "transcript": "Sunlight is a mix of every color. As it enters the air, it bumps into tiny gas molecules and those molecules scatter some of the light in every direction.",
+            "wer": 0.034,
+            "ok": true,
+            "score": 0.1576566091954022,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 21.688
+    },
+    {
+      "index": 2,
+      "start": 22.2375,
+      "chunks": [
+        {
+          "text": "Short blue waves scatter far more than long red waves.",
+          "start": 22.238,
+          "end": 27.573,
+          "qc": {
+            "seconds": 5.34,
+            "expected": 4.0,
+            "duration_ok": true,
+            "transcript": "Short blue waves scatter far more than long red waves.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.3338333333333334,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "In fact, blue light is scattered about five times more strongly than red.",
+          "start": 27.853,
+          "end": 33.518,
+          "qc": {
+            "seconds": 5.67,
+            "expected": 5.2,
+            "duration_ok": true,
+            "transcript": "In fact, blue light is scattered about five times more strongly than red.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.08947115384615388,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 33.518
+    },
+    {
+      "index": 3,
+      "start": 34.068083333333334,
+      "chunks": [
+        {
+          "text": "So the next time you look up, you are seeing sunlight that has been bounced around the sky, just for you.",
+          "start": 34.068,
+          "end": 41.648,
+          "qc": {
+            "seconds": 7.58,
+            "expected": 8.4,
+            "duration_ok": true,
+            "transcript": "So the next time you look up, you are seeing sunlight that has been bounced around the sky just for you.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.0976488095238096,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 41.648
+    }
+  ]
+}
