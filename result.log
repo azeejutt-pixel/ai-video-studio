@@ -1,0 +1,56 @@
+[studio] stage 1/4: narration
+[tts] engine: qwen3
+[tts] loading Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice on CPU
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:00<00:00,  7.24it/s]Fetching 4 files: 100%|██████████| 4/4 [00:02<00:00,  1.58it/s]Fetching 4 files: 100%|██████████| 4/4 [00:02<00:00,  1.58it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 1/16 -> 6.2s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 2/16 -> 6.5s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 3/16 -> 6.9s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 4/16 -> 4.0s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 5/16 -> 8.3s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 6/16 -> 5.1s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 7/16 -> 9.8s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 8/16 -> 4.9s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 9/16 -> 7.0s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 10/16 -> 3.4s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 11/16 -> 7.3s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 12/16 -> 6.5s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 13/16 -> 6.2s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 14/16 -> 2.9s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 15/16 -> 9.2s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 16/16 -> 5.2s
+[qc] Whisper base.en loaded for transcription checks
+[studio] stage 2/4: timeline, captions, sound design
+[studio] composing music (inspiring)
+[studio] done in 427.9s -> /home/runner/work/ai-video-studio/ai-video-studio/result
+{
+  "title": "How Airplanes Turn",
+  "outdir": "/home/runner/work/ai-video-studio/ai-video-studio/result",
+  "duration": 94.8,
+  "engine": "qwen3",
+  "narration_wav": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.wav",
+  "narration_mp3": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.mp3",
+  "soundtrack": "/home/runner/work/ai-video-studio/ai-video-studio/result/soundtrack.wav",
+  "subtitles": "/home/runner/work/ai-video-studio/ai-video-studio/result/subtitles.srt",
+  "seconds": 427.9
+}

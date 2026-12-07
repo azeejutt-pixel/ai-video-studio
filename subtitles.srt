@@ -1,0 +1,183 @@
+1
+00:00:00,800 --> 00:00:03,200
+When a car turns,
+
+2
+00:00:03,200 --> 00:00:06,433
+the tires do the work.
+
+3
+00:00:06,433 --> 00:00:07,733
+You turn the wheel,
+
+4
+00:00:07,733 --> 00:00:09,333
+the tires grip the road,
+
+5
+00:00:09,333 --> 00:00:11,333
+and the road pushes the car around
+
+6
+00:00:11,333 --> 00:00:12,333
+the bend.
+
+7
+00:00:12,633 --> 00:00:15,166
+But an airplane has no tires up
+
+8
+00:00:15,166 --> 00:00:17,133
+there, and no road.
+
+9
+00:00:17,133 --> 00:00:18,900
+Nothing but air.
+
+10
+00:00:18,933 --> 00:00:21,233
+So how does a giant jet make
+
+11
+00:00:21,233 --> 00:00:22,333
+a turn?
+
+12
+00:00:22,600 --> 00:00:24,300
+The secret is lift.
+
+13
+00:00:24,300 --> 00:00:27,100
+Air rushing over the wings pushes the
+
+14
+00:00:27,100 --> 00:00:30,300
+plane upward, balancing its weight.
+
+15
+00:00:30,566 --> 00:00:33,200
+To turn, the pilot tilts the wings.
+
+16
+00:00:33,200 --> 00:00:35,133
+This is called banking.
+
+17
+00:00:35,133 --> 00:00:37,466
+Now the lift leans sideways.
+
+18
+00:00:37,466 --> 00:00:39,933
+Part of it still holds the plane
+
+19
+00:00:39,933 --> 00:00:42,366
+up, and part of it pulls the
+
+20
+00:00:42,366 --> 00:00:44,400
+plane into the turn.
+
+21
+00:00:44,666 --> 00:00:46,700
+The tilt comes from ailerons,
+
+22
+00:00:46,700 --> 00:00:49,000
+small flaps near the wingtips.
+
+23
+00:00:49,033 --> 00:00:51,466
+One goes up, the other goes down.
+
+24
+00:00:51,466 --> 00:00:53,766
+One wing rises, the other drops,
+
+25
+00:00:53,766 --> 00:00:55,466
+and the plane rolls.
+
+26
+00:00:55,766 --> 00:00:57,500
+But banking can make the nose swing
+
+27
+00:00:57,500 --> 00:00:58,600
+the wrong way.
+
+28
+00:00:58,633 --> 00:01:00,300
+So the pilot adds a touch of
+
+29
+00:01:00,300 --> 00:01:02,266
+rudder, the flap on the tail,
+
+30
+00:01:02,266 --> 00:01:04,400
+to keep the nose pointed smoothly into
+
+31
+00:01:04,400 --> 00:01:05,366
+the turn.
+
+32
+00:01:05,666 --> 00:01:09,000
+And because some lift now points sideways,
+
+33
+00:01:09,000 --> 00:01:11,600
+the pilot gently pulls back.
+
+34
+00:01:11,633 --> 00:01:13,800
+The elevator on the tail raises the
+
+35
+00:01:13,800 --> 00:01:15,200
+nose and adds lift,
+
+36
+00:01:15,200 --> 00:01:17,166
+so the plane doesn't sink.
+
+37
+00:01:17,200 --> 00:01:18,866
+That's the push you feel in your
+
+38
+00:01:18,866 --> 00:01:19,566
+seat.
+
+39
+00:01:19,833 --> 00:01:21,600
+So every turn is a smooth team
+
+40
+00:01:21,600 --> 00:01:22,066
+move.
+
+41
+00:01:22,066 --> 00:01:23,500
+Bank with the ailerons,
+
+42
+00:01:23,500 --> 00:01:24,966
+balance with the rudder,
+
+43
+00:01:24,966 --> 00:01:26,233
+pull back a little,
+
+44
+00:01:26,233 --> 00:01:28,366
+and roll level when you're done.
+
+45
+00:01:28,666 --> 00:01:30,700
+Cars push on the road.
+
+46
+00:01:30,700 --> 00:01:33,266
+Airplanes lean on the air.

@@ -1,0 +1,327 @@
+{
+  "engine": "qwen3",
+  "voice": {
+    "engine": "auto",
+    "reference": null,
+    "reference_text": null,
+    "speaker": "Ryan",
+    "instruct": "Curious, energetic explainer narrator for a short video.",
+    "language": "English",
+    "model_size": "0.6B",
+    "kokoro_voice": "am_michael",
+    "speed": 1.0,
+    "seed": 1234
+  },
+  "sample_rate": 48000,
+  "duration": 92.203,
+  "chunks": 16,
+  "qc_passed": 16,
+  "seconds_to_generate": 425.3,
+  "wav": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.wav",
+  "mp3": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.mp3",
+  "scenes": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "chunks": [
+        {
+          "text": "When a car turns, the tires do the work.",
+          "start": 0.0,
+          "end": 5.366,
+          "qc": {
+            "seconds": 5.37,
+            "expected": 3.6,
+            "duration_ok": true,
+            "transcript": "When a car turns, the tires do the work.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.4905324074074072,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "You turn the wheel, the tires grip the road, and the road pushes the car around the bend.",
+          "start": 5.646,
+          "end": 11.267,
+          "qc": {
+            "seconds": 5.62,
+            "expected": 7.2,
+            "duration_ok": true,
+            "transcript": "You turn the wheel, the tires grip the road, and the road pushes the car around the bend.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.21935185185185185,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 11.267
+    },
+    {
+      "index": 1,
+      "start": 11.816583333333334,
+      "chunks": [
+        {
+          "text": "But an airplane has no tires up there, and no road. Nothing but air.",
+          "start": 11.817,
+          "end": 17.837,
+          "qc": {
+            "seconds": 6.02,
+            "expected": 5.6,
+            "duration_ok": true,
+            "transcript": "But an airplane has no tires up there and no road, nothing but air.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.0750372023809525,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "So how does a giant jet make a turn?",
+          "start": 18.117,
+          "end": 21.266,
+          "qc": {
+            "seconds": 3.15,
+            "expected": 3.6,
+            "duration_ok": true,
+            "transcript": "So, how does a giant jet make a turn?",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.1253587962962963,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 21.266
+    },
+    {
+      "index": 2,
+      "start": 21.815500000000004,
+      "chunks": [
+        {
+          "text": "The secret is lift. Air rushing over the wings pushes the plane upward, balancing its weight.",
+          "start": 21.816,
+          "end": 29.229,
+          "qc": {
+            "seconds": 7.41,
+            "expected": 6.4,
+            "duration_ok": true,
+            "transcript": "The secret is lift. Air rushing over the wings pushes the plane upward, balancing its weight.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.15832682291666664,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 29.229
+    },
+    {
+      "index": 3,
+      "start": 29.77879166666667,
+      "chunks": [
+        {
+          "text": "To turn, the pilot tilts the wings. This is called banking.",
+          "start": 29.779,
+          "end": 34.067,
+          "qc": {
+            "seconds": 4.29,
+            "expected": 4.4,
+            "duration_ok": true,
+            "transcript": "To turn the pilot tilts the wings. This is called banking.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.025340909090909174,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "Now the lift leans sideways. Part of it still holds the plane up, and part of it pulls the plane into the turn.",
+          "start": 34.347,
+          "end": 43.329,
+          "qc": {
+            "seconds": 8.98,
+            "expected": 9.2,
+            "duration_ok": true,
+            "transcript": "Now the lift leans sideways. Part of it still holds the plane up, and part of it pulls the plane into the turn.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.023718297101449255,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 43.329
+    },
+    {
+      "index": 4,
+      "start": 43.879083333333334,
+      "chunks": [
+        {
+          "text": "The tilt comes from ailerons, small flaps near the wingtips.",
+          "start": 43.879,
+          "end": 47.949,
+          "qc": {
+            "seconds": 4.07,
+            "expected": 4.0,
+            "duration_ok": true,
+            "transcript": "The tilt comes from ailerons, small flaps near the wingtips.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.017552083333333357,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "One goes up, the other goes down. One wing rises, the other drops, and the plane rolls.",
+          "start": 48.229,
+          "end": 54.414,
+          "qc": {
+            "seconds": 6.18,
+            "expected": 6.8,
+            "duration_ok": true,
+            "transcript": "One goes up, the other goes down. One wing rises, the other drops, and the plane rolls.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.09055147058823533,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 54.414
+    },
+    {
+      "index": 5,
+      "start": 54.963541666666664,
+      "chunks": [
+        {
+          "text": "But banking can make the nose swing the wrong way.",
+          "start": 54.964,
+          "end": 57.549,
+          "qc": {
+            "seconds": 2.59,
+            "expected": 4.0,
+            "duration_ok": true,
+            "transcript": "But banking can make the nose swing the wrong way.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.35368750000000004,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "So the pilot adds a touch of rudder, the flap on the tail, to keep the nose pointed smoothly into the turn.",
+          "start": 57.829,
+          "end": 64.312,
+          "qc": {
+            "seconds": 6.48,
+            "expected": 8.8,
+            "duration_ok": true,
+            "transcript": "So the pilot adds a touch of rudder, the flap on the tail, to keep the nose pointed smoothly into the turn.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.2632244318181819,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 64.312
+    },
+    {
+      "index": 6,
+      "start": 64.86241666666666,
+      "chunks": [
+        {
+          "text": "And because some lift now points sideways, the pilot gently pulls back.",
+          "start": 64.862,
+          "end": 70.542,
+          "qc": {
+            "seconds": 5.68,
+            "expected": 4.8,
+            "duration_ok": true,
+            "transcript": "And because some lift now points sideways, the pilot gently pulls back.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.183342013888889,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "The elevator on the tail raises the nose and adds lift, so the plane doesn't sink.",
+          "start": 70.822,
+          "end": 76.116,
+          "qc": {
+            "seconds": 5.29,
+            "expected": 6.4,
+            "duration_ok": true,
+            "transcript": "The elevator on the tail raises the nose and adds lift so the plane doesn't sink.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.17292968750000012,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "That's the push you feel in your seat.",
+          "start": 76.396,
+          "end": 78.486,
+          "qc": {
+            "seconds": 2.09,
+            "expected": 3.2,
+            "duration_ok": true,
+            "transcript": "That's the push you feel in your seat.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.3466406250000001,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 78.486
+    },
+    {
+      "index": 7,
+      "start": 79.03645833333333,
+      "chunks": [
+        {
+          "text": "So every turn is a smooth team move. Bank with the ailerons, balance with the rudder, pull back a little, and roll level when you're done.",
+          "start": 79.036,
+          "end": 87.316,
+          "qc": {
+            "seconds": 8.28,
+            "expected": 10.4,
+            "duration_ok": true,
+            "transcript": "So every turn is a smooth team move. Bank with the ailerons, balance with the rudder, pull back a little, and roll level when you're done.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.20390224358974365,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 87.316
+    },
+    {
+      "index": 8,
+      "start": 87.86587499999999,
+      "chunks": [
+        {
+          "text": "Cars push on the road. Airplanes lean on the air.",
+          "start": 87.866,
+          "end": 92.203,
+          "qc": {
+            "seconds": 4.34,
+            "expected": 4.0,
+            "duration_ok": true,
+            "transcript": "Cars push on the road, airplanes lean on the air.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.08435416666666673,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 92.203
+    }
+  ]
+}

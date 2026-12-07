@@ -1,0 +1,114 @@
+{
+  "title": "How Airplanes Turn",
+  "format": "vertical",
+  "theme": "ocean",
+  "voice": {
+    "engine": "auto",
+    "speaker": "Ryan",
+    "instruct": "Curious, energetic explainer narrator for a short video.",
+    "kokoro_voice": "am_michael"
+  },
+  "music": {
+    "mood": "inspiring",
+    "volume": 0.14
+  },
+  "captions": true,
+  "scenes": [
+    {
+      "narration": "When a car turns, the tires do the work. You turn the wheel, the tires grip the road, and the road pushes the car around the bend.",
+      "visual": {
+        "type": "diagram",
+        "diagram": "car",
+        "heading": "Cars turn with tires",
+        "force": "Grip"
+      }
+    },
+    {
+      "narration": "But an airplane has no tires up there, and no road. Nothing but air. So how does a giant jet make a turn?",
+      "visual": {
+        "type": "diagram",
+        "diagram": "sky",
+        "line1": "No tires.",
+        "line2": "No road.",
+        "question": "So how does it turn?"
+      }
+    },
+    {
+      "narration": "The secret is lift. Air rushing over the wings pushes the plane upward, balancing its weight.",
+      "visual": {
+        "type": "diagram",
+        "diagram": "lift",
+        "heading": "Wings make lift",
+        "lift": "Lift",
+        "weight": "Weight"
+      }
+    },
+    {
+      "narration": "To turn, the pilot tilts the wings. This is called banking. Now the lift leans sideways. Part of it still holds the plane up, and part of it pulls the plane into the turn.",
+      "visual": {
+        "type": "diagram",
+        "diagram": "bank",
+        "heading": "Tilt the wings",
+        "lift": "Lift",
+        "up": "Holds it up",
+        "side": "Turns it"
+      }
+    },
+    {
+      "narration": "The tilt comes from ailerons, small flaps near the wingtips. One goes up, the other goes down. One wing rises, the other drops, and the plane rolls.",
+      "visual": {
+        "type": "diagram",
+        "diagram": "ailerons",
+        "heading": "Ailerons roll the plane",
+        "label": "Ailerons",
+        "upLabel": "Rises",
+        "downLabel": "Drops"
+      }
+    },
+    {
+      "narration": "But banking can make the nose swing the wrong way. So the pilot adds a touch of rudder, the flap on the tail, to keep the nose pointed smoothly into the turn.",
+      "visual": {
+        "type": "diagram",
+        "diagram": "rudder",
+        "heading": "Rudder keeps it smooth",
+        "bad": "Nose swings out",
+        "good": "Smooth turn",
+        "label": "Rudder"
+      }
+    },
+    {
+      "narration": "And because some lift now points sideways, the pilot gently pulls back. The elevator on the tail raises the nose and adds lift, so the plane doesn't sink. That's the push you feel in your seat.",
+      "visual": {
+        "type": "diagram",
+        "diagram": "elevator",
+        "heading": "Pull back for more lift",
+        "lift": "Lift",
+        "more": "More lift",
+        "label": "Elevator",
+        "seat": "Pressed into your seat"
+      }
+    },
+    {
+      "narration": "So every turn is a smooth team move. Bank with the ailerons, balance with the rudder, pull back a little, and roll level when you're done.",
+      "visual": {
+        "type": "diagram",
+        "diagram": "fullturn",
+        "heading": "The full turn",
+        "steps": [
+          "Bank",
+          "Rudder",
+          "Pull back",
+          "Roll level"
+        ]
+      }
+    },
+    {
+      "narration": "Cars push on the road. Airplanes lean on the air.",
+      "visual": {
+        "type": "outro",
+        "title": "Planes lean on the air",
+        "subtitle": "No tires needed"
+      }
+    }
+  ]
+}
