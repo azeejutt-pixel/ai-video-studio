@@ -1,0 +1,27 @@
+{
+  "title": "How Honeybees Run a City",
+  "theme": "sunset",
+  "voice": { "engine": "auto", "speaker": "Ryan", "instruct": "Warm, curious documentary narrator.", "kokoro_voice": "am_michael" },
+  "music": { "mood": "inspiring", "volume": 0.16 },
+  "captions": true,
+  "scenes": [
+    { "narration": "Inside every beehive is a city of up to sixty thousand residents, and not one of them is in charge.",
+      "visual": { "type": "title", "kicker": "Nature's engineers", "title": "How Honeybees Run a City", "subtitle": "Teamwork without a boss" } },
+    { "narration": "A worker bee changes jobs as she ages. She starts by cleaning cells, then feeds the young, builds wax comb, and finally becomes a forager.",
+      "visual": { "type": "steps", "heading": "A worker's career", "steps": ["Cleaner", "Nurse", "Builder", "Forager"] } },
+    { "narration": "Foragers travel far. A single colony can gather nectar from flowers up to five kilometres away.",
+      "visual": { "type": "stat", "value": 5, "suffix": " km", "label": "Foraging range from the hive", "caption": "roughly three miles" } },
+    { "narration": "To share directions, a forager performs the waggle dance. The angle points toward the food, the length of the waggle shows the distance, and her excitement tells others how good it is.",
+      "visual": { "type": "bullets", "heading": "The waggle dance", "items": ["Angle = direction", "Waggle length = distance", "Energy = quality"] } },
+    { "narration": "The work is shared across the colony. Most bees are busy with food, some guard the entrance, and others keep the hive cool by fanning their wings.",
+      "visual": { "type": "chart", "heading": "Who does what", "unit": "%", "bars": [ {"label": "Foraging", "value": 35}, {"label": "Nursing", "value": 30}, {"label": "Building", "value": 20}, {"label": "Guarding", "value": 15} ] } },
+    { "narration": "Compare that to a human city. We rely on leaders and plans, while bees rely on simple local rules that add up to smart decisions.",
+      "visual": { "type": "compare", "heading": "Two kinds of city", "left": { "title": "Human city", "points": ["Central planning", "Leaders decide"] }, "right": { "title": "Bee colony", "points": ["Local rules", "Swarm decides"] } } },
+    { "narration": "Scientists call this swarm intelligence, and it now inspires robots, delivery networks and even the way computers share work.",
+      "visual": { "type": "icons", "heading": "Swarm intelligence inspires", "items": [ {"icon": "gear", "label": "Robotics"}, {"icon": "globe", "label": "Logistics"}, {"icon": "brain", "label": "Computing"} ] } },
+    { "narration": "As the biologist Thomas Seeley put it, the hive is a democracy of insects.",
+      "visual": { "type": "quote", "text": "The hive is a democracy of insects.", "author": "after Thomas Seeley" } },
+    { "narration": "So next time you see a bee, remember: you are looking at one citizen of a remarkable city.",
+      "visual": { "type": "outro", "title": "Small bee. Big city.", "subtitle": "Thanks for watching" } }
+  ]
+}

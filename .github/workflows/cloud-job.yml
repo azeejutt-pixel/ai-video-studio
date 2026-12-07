@@ -1,0 +1,131 @@
+# Runs the studio on a free GitHub-hosted runner, which can reach Hugging Face
+# and therefore run real Qwen3-TTS (on CPU; no paid GPU involved).
+#
+# Triggers:
+#  * push to cloud-jobs/<id>  - sent by Claude via scripts/cloud.py; results are
+#                                pushed back to cloud-results/<id> for Claude to pull.
+#  * workflow_dispatch         - the "Run workflow" form (works in a phone browser);
+#                                results are published as a GitHub Release you can
+#                                open and play on the phone.
+name: cloud-job
+
+on:
+  push:
+    branches: ["cloud-jobs/**"]
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Job file in the repo (e.g. jobs/example.json)"
+        default: "jobs/example.json"
+      quick_script:
+        description: "OR quick script: title || scene 1 narration || scene 2 narration ..."
+        default: ""
+      engine:
+        description: "Voice engine"
+        type: choice
+        options: [qwen3, kokoro, qwen3-space]
+        default: qwen3
+      mode:
+        description: "voice = narration only, video = full MP4"
+        type: choice
+        options: [video, voice]
+        default: video
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cloud-job-${{ github.ref }}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve job
+        id: cfg
+        shell: bash
+        run: |
+          mkdir -p .cloud
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ -n "${{ inputs.quick_script }}" ]; then
+              python3 scripts/quick_job.py "${{ inputs.quick_script }}" > .cloud/job.json
+            else
+              cp "${{ inputs.job }}" .cloud/job.json
+            fi
+            echo "{\"mode\": \"${{ inputs.mode }}\", \"id\": \"run-${{ github.run_id }}\"}" > .cloud/config.json
+            echo "engine=${{ inputs.engine }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "engine=" >> "$GITHUB_OUTPUT"
+          fi
+          echo "mode=$(python3 -c "import json;print(json.load(open('.cloud/config.json'))['mode'])")" >> "$GITHUB_OUTPUT"
+          echo "id=$(python3 -c "import json;print(json.load(open('.cloud/config.json'))['id'])")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: "requirements*.txt" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: remotion/package-lock.json }
+
+      - name: Cache models (Qwen3-TTS from Hugging Face, Kokoro)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            models
+          key: models-v1-${{ hashFiles('requirements-qwen.txt') }}
+
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox > /dev/null
+          python -m venv .venv
+          # CPU-only PyTorch (much smaller than the default CUDA build)
+          .venv/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          INSTALL_QWEN=1 bash scripts/setup.sh
+
+      - name: Produce
+        id: produce
+        env:
+          STUDIO_TTS_ENGINE: ${{ steps.cfg.outputs.engine }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          set -o pipefail
+          ARGS=""
+          [ "${{ steps.cfg.outputs.mode }}" = "voice" ] && ARGS="--no-render"
+          .venv/bin/python -m studio make .cloud/job.json --out result $ARGS 2>&1 | tee result.log
+
+      - name: Collect status
+        if: always()
+        run: |
+          mkdir -p result
+          cp result.log result/ 2>/dev/null || true
+          python3 - <<'EOF'
+          import json, pathlib
+          r = pathlib.Path("result")
+          res = json.loads((r/"result.json").read_text()) if (r/"result.json").exists() else {}
+          ok = "${{ steps.produce.outcome }}" == "success"
+          (r/"status.json").write_text(json.dumps({"ok": ok, "run": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}", **res}, indent=2))
+          EOF
+          rm -f result/video_silent.mp4
+
+      - name: Push results for Claude (cloud-results/<id>)
+        if: always() && github.event_name == 'push'
+        run: |
+          cd result
+          git init -q -b r && git config user.name studio-bot && git config user.email studio-bot@users.noreply.github.com
+          git add -A && git commit -qm "results ${{ steps.cfg.outputs.id }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "r:refs/heads/cloud-results/${{ steps.cfg.outputs.id }}"
+          cd .. && git push -q origin --delete "${GITHUB_REF#refs/heads/}" || true
+
+      - name: Publish release (phone-friendly download)
+        if: success() && github.event_name == 'workflow_dispatch'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          TITLE=$(python3 -c "import json;print(json.load(open('.cloud/job.json')).get('title','video'))")
+          FILES=$(ls result/*.mp4 result/narration.mp3 result/narration.wav result/subtitles.srt result/thumbnail.jpg 2>/dev/null || true)
+          gh release create "video-${{ github.run_id }}" $FILES --title "$TITLE" --notes "Engine: ${{ steps.cfg.outputs.engine }} - run ${{ github.run_id }}" --prerelease
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "result-${{ steps.cfg.outputs.id }}", path: result, retention-days: 14 }

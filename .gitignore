@@ -1,0 +1,8 @@
+.venv/
+node_modules/
+models/
+output/
+jobs/mcp-*.json
+__pycache__/
+*.pyc
+.cloud-tmp/
