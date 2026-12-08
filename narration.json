@@ -1,0 +1,476 @@
+{
+  "engine": "qwen3",
+  "voice": {
+    "engine": "qwen3",
+    "reference": null,
+    "reference_text": null,
+    "speaker": "Ryan",
+    "instruct": "Playful, energetic, curious science narrator with a smile in the voice. Lively pace, punchy delivery.",
+    "language": "English",
+    "model_size": "0.6B",
+    "kokoro_voice": "am_michael",
+    "speed": 1.0,
+    "seed": 1234
+  },
+  "sample_rate": 48000,
+  "duration": 137.564,
+  "chunks": 25,
+  "qc_passed": 25,
+  "seconds_to_generate": 655.1,
+  "wav": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.wav",
+  "mp3": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.mp3",
+  "scenes": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "chunks": [
+        {
+          "text": "Stop. Try to tickle yourself right now. Go on, I'll wait. Nothing, right? Not even a giggle.",
+          "start": 0.0,
+          "end": 7.354,
+          "qc": {
+            "seconds": 7.35,
+            "expected": 6.8,
+            "duration_ok": true,
+            "transcript": "Stop. Try to tickle yourself right now. Go on. All wait. Nothing. Right? Not even a giggle.",
+            "wer": 0.059,
+            "ok": true,
+            "score": 0.1405379901960785,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "Your brain is cancelling the joke before it lands.",
+          "start": 7.634,
+          "end": 12.021,
+          "qc": {
+            "seconds": 4.39,
+            "expected": 3.6,
+            "duration_ok": true,
+            "transcript": "Shh, your brain is cancelling the joke before it lands.",
+            "wer": 0.111,
+            "ok": true,
+            "score": 0.3295416666666667,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 12.021
+    },
+    {
+      "index": 1,
+      "start": 12.571208333333335,
+      "chunks": [
+        {
+          "text": "Here's the strange part. Someone else can make you squirm with one finger, but your own hand, doing the exact same thing, gets zero reaction. So what's going on?",
+          "start": 12.571,
+          "end": 22.75,
+          "qc": {
+            "seconds": 10.18,
+            "expected": 11.6,
+            "duration_ok": true,
+            "transcript": "Here's the strange part. Someone else can make you squirm with one finger. But your own hand doing the exact same thing gets zero reaction. So what's going on?",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.12250359195402291,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 22.75
+    },
+    {
+      "index": 2,
+      "start": 23.30016666666667,
+      "chunks": [
+        {
+          "text": "Every time you move, your brain sends a command to your muscles.",
+          "start": 23.3,
+          "end": 29.048,
+          "qc": {
+            "seconds": 5.75,
+            "expected": 4.8,
+            "duration_ok": true,
+            "transcript": "Every time you move your brain sends a command to your muscles",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.19743055555555555,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "But it also keeps a copy of that command.",
+          "start": 29.328,
+          "end": 31.778,
+          "qc": {
+            "seconds": 2.45,
+            "expected": 3.6,
+            "duration_ok": true,
+            "transcript": "But it also keeps a copy of that command.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.31950231481481484,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "Scientists call it an efference copy.",
+          "start": 32.058,
+          "end": 34.934,
+          "qc": {
+            "seconds": 2.88,
+            "expected": 2.4,
+            "duration_ok": true,
+            "transcript": "Scientists call it an... ...afference copy.",
+            "wer": 0.167,
+            "ok": true,
+            "score": 0.36538541666666674,
+            "attempts": 3
+          }
+        }
+      ],
+      "end": 34.934
+    },
+    {
+      "index": 3,
+      "start": 35.48375,
+      "chunks": [
+        {
+          "text": "Using that copy, your brain predicts exactly what the movement will feel like, before it even happens.",
+          "start": 35.484,
+          "end": 42.255,
+          "qc": {
+            "seconds": 6.77,
+            "expected": 6.8,
+            "duration_ok": true,
+            "transcript": "Using that copy your brain predicts exactly what the movement will feel like before it even happens",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.0042156862745097315,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "Then it compares the prediction with the real touch.",
+          "start": 42.535,
+          "end": 45.476,
+          "qc": {
+            "seconds": 2.94,
+            "expected": 3.6,
+            "duration_ok": true,
+            "transcript": "Then it compares the prediction with the real touch.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.1829861111111111,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "If they match, the feeling gets turned down.",
+          "start": 45.756,
+          "end": 48.04,
+          "qc": {
+            "seconds": 2.28,
+            "expected": 3.2,
+            "duration_ok": true,
+            "transcript": "If they match the feeling gets turned down.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.28630208333333335,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 48.04
+    },
+    {
+      "index": 4,
+      "start": 48.59016666666666,
+      "chunks": [
+        {
+          "text": "The star of this show is the cerebellum, a small, wrinkled structure at the back of your brain.",
+          "start": 48.59,
+          "end": 54.16,
+          "qc": {
+            "seconds": 5.57,
+            "expected": 7.2,
+            "duration_ok": true,
+            "transcript": "The star of this show is the cerebellum, a small wrinkled structure at the back of your brain.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.22639467592592596,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "It does the predicting, and tells the rest of your brain to calm down.",
+          "start": 54.44,
+          "end": 59.282,
+          "qc": {
+            "seconds": 4.84,
+            "expected": 5.6,
+            "duration_ok": true,
+            "transcript": "It does the predicting and tells the rest of your brain to calm down.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.13544642857142852,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 59.282
+    },
+    {
+      "index": 5,
+      "start": 59.83162499999999,
+      "chunks": [
+        {
+          "text": "So when you tickle yourself, there's no surprise.",
+          "start": 59.832,
+          "end": 63.356,
+          "qc": {
+            "seconds": 3.52,
+            "expected": 3.2,
+            "duration_ok": true,
+            "transcript": "So when you tickle yourself, there's no surprise.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.10127604166666665,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "And no surprise means no tickle. When someone else does it, you can't predict their timing or direction, and that's what makes you squirm.",
+          "start": 63.636,
+          "end": 73.282,
+          "qc": {
+            "seconds": 9.65,
+            "expected": 9.6,
+            "duration_ok": true,
+            "transcript": "And no surprise means no tickle. When someone else does it, you can't predict their timing or direction. And that's what makes you squirm.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.004826388888888866,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 73.282
+    },
+    {
+      "index": 6,
+      "start": 73.83204166666665,
+      "chunks": [
+        {
+          "text": "Scientists in London proved this with a tickle robot.",
+          "start": 73.832,
+          "end": 78.294,
+          "qc": {
+            "seconds": 4.46,
+            "expected": 3.6,
+            "duration_ok": true,
+            "transcript": "Scientists in London prove this with a tickle robot.",
+            "wer": 0.111,
+            "ok": true,
+            "score": 0.3504675925925925,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "People moved a handle, and a robot brushed their palm.",
+          "start": 78.574,
+          "end": 82.297,
+          "qc": {
+            "seconds": 3.72,
+            "expected": 4.0,
+            "duration_ok": true,
+            "transcript": "People moved a handle and a robot brushed their palm.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.06927083333333328,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "With no delay, it barely felt like anything.",
+          "start": 82.577,
+          "end": 86.003,
+          "qc": {
+            "seconds": 3.43,
+            "expected": 3.2,
+            "duration_ok": true,
+            "transcript": "With no delay, it barely felt like anything.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.07049479166666664,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "But add a delay of just two hundred milliseconds, and suddenly, it tickled.",
+          "start": 86.283,
+          "end": 91.706,
+          "qc": {
+            "seconds": 5.42,
+            "expected": 5.2,
+            "duration_ok": true,
+            "transcript": "But add a delay of just 200 milliseconds and suddenly it tickled.",
+            "wer": 0.154,
+            "ok": true,
+            "score": 0.19700480769230772,
+            "attempts": 2
+          }
+        }
+      ],
+      "end": 91.706
+    },
+    {
+      "index": 7,
+      "start": 92.25625,
+      "chunks": [
+        {
+          "text": "The longer the delay, the more ticklish it felt.",
+          "start": 92.256,
+          "end": 96.246,
+          "qc": {
+            "seconds": 3.99,
+            "expected": 3.6,
+            "duration_ok": true,
+            "transcript": "The longer the delay, the more ticklish it felt.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.10817129629629625,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "Changing the angle of the stroke worked too.",
+          "start": 96.526,
+          "end": 99.336,
+          "qc": {
+            "seconds": 2.81,
+            "expected": 3.2,
+            "duration_ok": true,
+            "transcript": "Changing the angle of the stroke work too.",
+            "wer": 0.125,
+            "ok": true,
+            "score": 0.24677083333333338,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "Break the prediction, and the sensation comes roaring back.",
+          "start": 99.616,
+          "end": 103.889,
+          "qc": {
+            "seconds": 4.27,
+            "expected": 3.6,
+            "duration_ok": true,
+            "transcript": "Break the prediction and the sensation comes roaring back.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.18687500000000004,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 103.889
+    },
+    {
+      "index": 8,
+      "start": 104.43875,
+      "chunks": [
+        {
+          "text": "And this isn't just about tickling. The same system stops you from being startled by your own footsteps, and helps you tell your own actions apart from the world around you.",
+          "start": 104.439,
+          "end": 115.618,
+          "qc": {
+            "seconds": 11.18,
+            "expected": 12.4,
+            "duration_ok": true,
+            "transcript": "And this isn't just about tickling. The same system stops you from being startled by your own footsteps, and helps you tell your own actions apart from the world around you.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.0984375,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 115.618
+    },
+    {
+      "index": 9,
+      "start": 116.16812499999999,
+      "chunks": [
+        {
+          "text": "Here's a wild twist. Studies found that some people with schizophrenia can tickle themselves.",
+          "start": 116.168,
+          "end": 122.085,
+          "qc": {
+            "seconds": 5.92,
+            "expected": 5.6,
+            "duration_ok": true,
+            "transcript": "Here's a wild twist. Studies found that some people with schizophrenia can tickle themselves.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.056614583333333454,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "Their brain's prediction system works differently, so their own touch can feel like it's coming from outside.",
+          "start": 122.365,
+          "end": 127.711,
+          "qc": {
+            "seconds": 5.35,
+            "expected": 6.8,
+            "duration_ok": true,
+            "transcript": "Their brain's prediction system works differently, so their own touch can feel like it's coming from outside.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.2137867647058823,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 127.711
+    },
+    {
+      "index": 10,
+      "start": 128.26141666666666,
+      "chunks": [
+        {
+          "text": "So next time someone tickles you, blame the surprise.",
+          "start": 128.261,
+          "end": 131.854,
+          "qc": {
+            "seconds": 3.59,
+            "expected": 3.6,
+            "duration_ok": true,
+            "transcript": "So, next time someone tickles you, blame the surprise.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.0020601851851852356,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "Your brain simply can't see it coming. Follow for more weird brain facts.",
+          "start": 132.134,
+          "end": 137.564,
+          "qc": {
+            "seconds": 5.43,
+            "expected": 5.2,
+            "duration_ok": true,
+            "transcript": "Your brain simply can't see it coming. Follow for more weird brain facts.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.04422275641025639,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 137.564
+    }
+  ]
+}

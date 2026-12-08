@@ -1,0 +1,195 @@
+{
+  "title": "Why You Can't Tickle Yourself",
+  "format": "reel",
+  "theme": {
+    "bg1": "#1e1147",
+    "bg2": "#3b1670",
+    "accent": "#ffd166",
+    "accent2": "#ff6fb5",
+    "text": "#fff8f0",
+    "muted": "#c9b6ff"
+  },
+  "voice": {
+    "engine": "qwen3",
+    "speaker": "Ryan",
+    "instruct": "Playful, energetic, curious science narrator with a smile in the voice. Lively pace, punchy delivery."
+  },
+  "music": {
+    "mood": "upbeat",
+    "volume": 0.15
+  },
+  "sfx_volume": 0.38,
+  "captions": true,
+  "scenes": [
+    {
+      "narration": "Stop. Try to tickle yourself right now. Go on, I'll wait. Nothing, right? Not even a giggle. Your brain is cancelling the joke before it lands.",
+      "visual": {
+        "type": "title",
+        "kicker": "Try it right now",
+        "title": "Why Can't You Tickle Yourself?",
+        "subtitle": "Your brain is a spoiler"
+      }
+    },
+    {
+      "narration": "Here's the strange part. Someone else can make you squirm with one finger, but your own hand, doing the exact same thing, gets zero reaction. So what's going on?",
+      "visual": {
+        "type": "compare",
+        "heading": "Same touch, two results",
+        "left": {
+          "title": "Your hand",
+          "points": [
+            "Same movement",
+            "Nothing"
+          ]
+        },
+        "right": {
+          "title": "A friend's hand",
+          "points": [
+            "Same movement",
+            "Total chaos"
+          ]
+        }
+      }
+    },
+    {
+      "narration": "Every time you move, your brain sends a command to your muscles. But it also keeps a copy of that command. Scientists call it an efference copy.",
+      "visual": {
+        "type": "icons",
+        "heading": "Every move you make",
+        "items": [
+          {
+            "icon": "bolt",
+            "label": "Command"
+          },
+          {
+            "icon": "chat",
+            "label": "Copy kept"
+          },
+          {
+            "icon": "brain",
+            "label": "Prediction"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "Using that copy, your brain predicts exactly what the movement will feel like, before it even happens. Then it compares the prediction with the real touch. If they match, the feeling gets turned down.",
+      "visual": {
+        "type": "steps",
+        "heading": "Your brain's spoiler alert",
+        "steps": [
+          "You move",
+          "Brain predicts",
+          "Touch arrives",
+          "Feeling muted"
+        ]
+      }
+    },
+    {
+      "narration": "The star of this show is the cerebellum, a small, wrinkled structure at the back of your brain. It does the predicting, and tells the rest of your brain to calm down.",
+      "visual": {
+        "type": "bullets",
+        "heading": "Meet the cerebellum",
+        "items": [
+          "Back of your brain",
+          "Predicts your movements",
+          "Dials down the feeling"
+        ]
+      }
+    },
+    {
+      "narration": "So when you tickle yourself, there's no surprise. And no surprise means no tickle. When someone else does it, you can't predict their timing or direction, and that's what makes you squirm.",
+      "visual": {
+        "type": "quote",
+        "text": "No surprise means no tickle.",
+        "author": "The tickle rule"
+      }
+    },
+    {
+      "narration": "Scientists in London proved this with a tickle robot. People moved a handle, and a robot brushed their palm. With no delay, it barely felt like anything. But add a delay of just two hundred milliseconds, and suddenly, it tickled.",
+      "visual": {
+        "type": "stat",
+        "value": 200,
+        "suffix": " ms",
+        "label": "Delay that brings the tickle back",
+        "caption": "one fifth of a second"
+      }
+    },
+    {
+      "narration": "The longer the delay, the more ticklish it felt. Changing the angle of the stroke worked too. Break the prediction, and the sensation comes roaring back.",
+      "visual": {
+        "type": "chart",
+        "heading": "Longer delay, more tickle",
+        "unit": "",
+        "bars": [
+          {
+            "label": "None",
+            "value": 25
+          },
+          {
+            "label": "100 ms",
+            "value": 45
+          },
+          {
+            "label": "200 ms",
+            "value": 65
+          },
+          {
+            "label": "300 ms",
+            "value": 80
+          }
+        ]
+      }
+    },
+    {
+      "narration": "And this isn't just about tickling. The same system stops you from being startled by your own footsteps, and helps you tell your own actions apart from the world around you.",
+      "visual": {
+        "type": "icons",
+        "heading": "Why your brain bothers",
+        "items": [
+          {
+            "icon": "shield",
+            "label": "No self-startle"
+          },
+          {
+            "icon": "star",
+            "label": "Spot surprises"
+          },
+          {
+            "icon": "users",
+            "label": "Me versus world"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "Here's a wild twist. Studies found that some people with schizophrenia can tickle themselves. Their brain's prediction system works differently, so their own touch can feel like it's coming from outside.",
+      "visual": {
+        "type": "compare",
+        "heading": "A wild twist",
+        "left": {
+          "title": "Most people",
+          "points": [
+            "Touch predicted",
+            "No self-tickle"
+          ]
+        },
+        "right": {
+          "title": "Some with schizophrenia",
+          "points": [
+            "Prediction differs",
+            "Self-tickle works"
+          ]
+        }
+      }
+    },
+    {
+      "narration": "So next time someone tickles you, blame the surprise. Your brain simply can't see it coming. Follow for more weird brain facts.",
+      "visual": {
+        "type": "outro",
+        "title": "No surprise, no tickle.",
+        "subtitle": "Follow for more brain facts"
+      }
+    }
+  ]
+}

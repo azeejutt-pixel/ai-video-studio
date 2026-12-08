@@ -1,0 +1,11 @@
+{
+  "title": "Why You Can't Tickle Yourself",
+  "outdir": "/home/runner/work/ai-video-studio/ai-video-studio/result",
+  "duration": 140.17,
+  "engine": "qwen3",
+  "narration_wav": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.wav",
+  "narration_mp3": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.mp3",
+  "soundtrack": "/home/runner/work/ai-video-studio/ai-video-studio/result/soundtrack.wav",
+  "subtitles": "/home/runner/work/ai-video-studio/ai-video-studio/result/subtitles.srt",
+  "seconds": 659.3
+}

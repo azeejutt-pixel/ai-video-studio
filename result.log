@@ -1,0 +1,83 @@
+[studio] stage 1/4: narration
+[tts] engine: qwen3
+[tts] loading Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice on CPU
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:02<00:00,  1.63it/s]Fetching 4 files: 100%|██████████| 4/4 [00:02<00:00,  1.63it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 1/25 -> 8.2s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 2/25 -> 5.2s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 3/25 -> 11.0s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 4/25 -> 6.6s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 5/25 -> 3.4s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 6/25 -> 5.4s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 7/25 -> 7.6s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 8/25 -> 3.8s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 9/25 -> 3.2s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 10/25 -> 6.4s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 11/25 -> 5.7s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 12/25 -> 4.4s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 13/25 -> 10.6s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 14/25 -> 5.3s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 15/25 -> 4.6s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 16/25 -> 4.2s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 17/25 -> 7.8s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 18/25 -> 4.8s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 19/25 -> 3.6s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 20/25 -> 5.1s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 21/25 -> 12.0s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 22/25 -> 6.8s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 23/25 -> 6.2s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 24/25 -> 4.5s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 25/25 -> 6.2s
+[qc] Whisper base.en loaded for transcription checks
+[qc] chunk 6 failed QC (4.91s vs ~2.4s, wer=0.5); retry 2/4
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 1/1 -> 3.4s
+[qc] chunk 6 failed QC (2.44s vs ~2.4s, wer=0.667); retry 3/4
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 1/1 -> 3.8s
+[qc] chunk 17 failed QC (6.99s vs ~5.2s, wer=0.308); retry 2/4
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 1/1 -> 6.3s
+[studio] stage 2/4: timeline, captions, sound design
+[studio] composing music (upbeat)
+[studio] done in 659.3s -> /home/runner/work/ai-video-studio/ai-video-studio/result
+{
+  "title": "Why You Can't Tickle Yourself",
+  "outdir": "/home/runner/work/ai-video-studio/ai-video-studio/result",
+  "duration": 140.17,
+  "engine": "qwen3",
+  "narration_wav": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.wav",
+  "narration_mp3": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.mp3",
+  "soundtrack": "/home/runner/work/ai-video-studio/ai-video-studio/result/soundtrack.wav",
+  "subtitles": "/home/runner/work/ai-video-studio/ai-video-studio/result/subtitles.srt",
+  "seconds": 659.3
+}
