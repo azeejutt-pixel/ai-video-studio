@@ -165,11 +165,22 @@
   {
    "narration": "Here's a wild twist. Studies found that some people with schizophrenia can tickle themselves. Their brain's prediction system works differently, so their own touch can feel like it's coming from outside.",
    "visual": {
-    "type": "stat",
-    "value": 1,
-    "suffix": " exception",
-    "label": "Some people CAN tickle themselves",
-    "caption": "when self-prediction works differently"
+    "type": "compare",
+    "heading": "A wild twist",
+    "left": {
+     "title": "Most people",
+     "points": [
+      "Touch predicted",
+      "No self-tickle"
+     ]
+    },
+    "right": {
+     "title": "Some with schizophrenia",
+     "points": [
+      "Prediction differs",
+      "Self-tickle works"
+     ]
+    }
    }
   },
   {
