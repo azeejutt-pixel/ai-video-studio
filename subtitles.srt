@@ -1,0 +1,187 @@
+1
+00:00:00,800 --> 00:00:01,833
+Go ahead.
+
+2
+00:00:01,833 --> 00:00:04,800
+Try to tickle yourself right now.
+
+3
+00:00:04,800 --> 00:00:06,733
+Nothing, right?
+
+4
+00:00:06,766 --> 00:00:09,333
+Your brain is quietly cancelling the joke
+
+5
+00:00:09,333 --> 00:00:10,800
+before it lands.
+
+6
+00:00:11,066 --> 00:00:12,233
+Here is the secret.
+
+7
+00:00:12,233 --> 00:00:13,433
+Every time you move,
+
+8
+00:00:13,433 --> 00:00:15,100
+your brain sends a copy of that
+
+9
+00:00:15,100 --> 00:00:17,066
+command to a prediction centre.
+
+10
+00:00:17,066 --> 00:00:19,800
+It works out exactly what the touch
+
+11
+00:00:19,800 --> 00:00:23,400
+will feel like, before it even happens.
+
+12
+00:00:23,666 --> 00:00:25,566
+The star of the show is the
+
+13
+00:00:25,566 --> 00:00:28,633
+cerebellum, a small wrinkled structure at the
+
+14
+00:00:28,633 --> 00:00:30,366
+back of your brain.
+
+15
+00:00:30,366 --> 00:00:32,900
+When the real touch matches its prediction,
+
+16
+00:00:32,900 --> 00:00:34,700
+it tells the rest of your brain
+
+17
+00:00:34,700 --> 00:00:36,100
+to tone it down.
+
+18
+00:00:36,366 --> 00:00:38,600
+No surprise means no tickle.
+
+19
+00:00:38,600 --> 00:00:40,933
+When someone else tickles you,
+
+20
+00:00:40,933 --> 00:00:43,666
+you can't predict their timing or their
+
+21
+00:00:43,666 --> 00:00:47,333
+direction, and that unpredictability is what makes
+
+22
+00:00:47,333 --> 00:00:48,600
+you squirm.
+
+23
+00:00:48,900 --> 00:00:51,500
+Scientists in London tested this with a
+
+24
+00:00:51,500 --> 00:00:52,833
+tickle robot.
+
+25
+00:00:52,833 --> 00:00:55,166
+People moved a handle,
+
+26
+00:00:55,166 --> 00:00:58,600
+and a robot brushed their palm.
+
+27
+00:00:58,600 --> 00:01:01,366
+Add a delay of just two hundred
+
+28
+00:01:01,366 --> 00:01:06,033
+milliseconds, and suddenly it started to tickle.
+
+29
+00:01:06,333 --> 00:01:07,700
+The longer the delay,
+
+30
+00:01:07,700 --> 00:01:09,600
+the more ticklish it felt.
+
+31
+00:01:09,600 --> 00:01:12,666
+Changing the direction of the stroke worked
+
+32
+00:01:12,666 --> 00:01:13,466
+too.
+
+33
+00:01:13,500 --> 00:01:17,266
+Break the prediction, and the sensation comes
+
+34
+00:01:17,266 --> 00:01:18,833
+roaring back.
+
+35
+00:01:19,100 --> 00:01:21,866
+This system matters far beyond tickling.
+
+36
+00:01:21,900 --> 00:01:23,833
+It lets you tell your own actions
+
+37
+00:01:23,833 --> 00:01:25,633
+apart from the outside world,
+
+38
+00:01:25,633 --> 00:01:27,400
+so you don't flinch at your own
+
+39
+00:01:27,400 --> 00:01:29,433
+footsteps or your own voice.
+
+40
+00:01:29,700 --> 00:01:31,900
+Put simply, your brain is built to
+
+41
+00:01:31,900 --> 00:01:33,866
+ignore what it already expects,
+
+42
+00:01:33,866 --> 00:01:35,900
+and to pay close attention to what
+
+43
+00:01:35,900 --> 00:01:36,966
+it doesn't.
+
+44
+00:01:37,233 --> 00:01:39,933
+So the next time someone tickles you,
+
+45
+00:01:39,933 --> 00:01:41,666
+blame the surprise.
+
+46
+00:01:41,700 --> 00:01:46,166
+Your brain simply can't see it coming.
+
+47
+00:01:46,166 --> 00:01:50,533
+Follow for more weird brain facts.

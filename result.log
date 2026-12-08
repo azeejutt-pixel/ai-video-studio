@@ -1,0 +1,64 @@
+[studio] stage 1/4: narration
+[tts] engine: qwen3
+[0;93m2026-12-08 13:45:55.623949826 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[tts] loading Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice on CPU
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:01<00:00,  2.01it/s]Fetching 4 files: 100%|██████████| 4/4 [00:01<00:00,  2.01it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 1/18 -> 6.5s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 2/18 -> 7.8s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 3/18 -> 6.6s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 4/18 -> 6.9s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 5/18 -> 7.3s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 6/18 -> 6.3s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 7/18 -> 12.9s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 8/18 -> 4.5s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 9/18 -> 6.4s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 10/18 -> 8.1s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 11/18 -> 3.9s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 12/18 -> 4.4s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 13/18 -> 5.8s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 14/18 -> 3.4s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 15/18 -> 8.2s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 16/18 -> 7.8s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 17/18 -> 5.0s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 18/18 -> 9.4s
+[qc] Whisper base.en loaded for transcription checks
+[qc] chunk 2 failed QC (7.46s vs ~4.0s, wer=0.7); retry 2/4
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[tts] chunk 1/1 -> 4.6s
+[studio] stage 2/4: timeline, captions, sound design
+[studio] composing music (upbeat)
+[studio] done in 815.8s -> /home/runner/work/ai-video-studio/ai-video-studio/result
+{
+  "title": "Why You Can't Tickle Yourself",
+  "outdir": "/home/runner/work/ai-video-studio/ai-video-studio/result",
+  "duration": 112.07,
+  "engine": "qwen3",
+  "narration_wav": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.wav",
+  "narration_mp3": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.mp3",
+  "soundtrack": "/home/runner/work/ai-video-studio/ai-video-studio/result/soundtrack.wav",
+  "subtitles": "/home/runner/work/ai-video-studio/ai-video-studio/result/subtitles.srt",
+  "seconds": 815.8
+}

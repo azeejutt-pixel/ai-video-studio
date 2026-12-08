@@ -1,0 +1,153 @@
+{
+  "title": "Why You Can't Tickle Yourself",
+  "theme": {
+    "bg1": "#1e1147",
+    "bg2": "#3b1670",
+    "accent": "#ffd166",
+    "accent2": "#ff6fb5",
+    "text": "#fff8f0",
+    "muted": "#c9b6ff"
+  },
+  "voice": {
+    "engine": "auto",
+    "speaker": "Ryan",
+    "instruct": "Playful, energetic, curious science narrator with a smile in the voice.",
+    "kokoro_voice": "am_michael"
+  },
+  "music": {
+    "mood": "upbeat",
+    "volume": 0.15
+  },
+  "sfx_volume": 0.36,
+  "captions": true,
+  "scenes": [
+    {
+      "narration": "Go ahead. Try to tickle yourself right now. Nothing, right? Your brain is quietly cancelling the joke before it lands.",
+      "visual": {
+        "type": "title",
+        "kicker": "Try it right now",
+        "title": "Why Can't You Tickle Yourself?",
+        "subtitle": "Your brain is a spoiler"
+      }
+    },
+    {
+      "narration": "Here is the secret. Every time you move, your brain sends a copy of that command to a prediction centre. It works out exactly what the touch will feel like, before it even happens.",
+      "visual": {
+        "type": "steps",
+        "heading": "Your brain's spoiler alert",
+        "steps": [
+          "You decide to move",
+          "Brain copies command",
+          "Predicts the touch",
+          "Feeling gets muted"
+        ]
+      }
+    },
+    {
+      "narration": "The star of the show is the cerebellum, a small wrinkled structure at the back of your brain. When the real touch matches its prediction, it tells the rest of your brain to tone it down.",
+      "visual": {
+        "type": "icons",
+        "heading": "The cerebellum's job",
+        "items": [
+          {
+            "icon": "brain",
+            "label": "Predict"
+          },
+          {
+            "icon": "check",
+            "label": "Compare"
+          },
+          {
+            "icon": "shield",
+            "label": "Mute"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "No surprise means no tickle. When someone else tickles you, you can't predict their timing or their direction, and that unpredictability is what makes you squirm.",
+      "visual": {
+        "type": "compare",
+        "heading": "Self versus someone else",
+        "left": {
+          "title": "Your own fingers",
+          "points": [
+            "Fully predicted",
+            "Feels dull"
+          ]
+        },
+        "right": {
+          "title": "Someone else",
+          "points": [
+            "Total surprise",
+            "Unbearably ticklish"
+          ]
+        }
+      }
+    },
+    {
+      "narration": "Scientists in London tested this with a tickle robot. People moved a handle, and a robot brushed their palm. Add a delay of just two hundred milliseconds, and suddenly it started to tickle.",
+      "visual": {
+        "type": "stat",
+        "value": 200,
+        "suffix": " ms",
+        "label": "Delay that brings the tickle back",
+        "caption": "one fifth of a second"
+      }
+    },
+    {
+      "narration": "The longer the delay, the more ticklish it felt. Changing the direction of the stroke worked too. Break the prediction, and the sensation comes roaring back.",
+      "visual": {
+        "type": "chart",
+        "heading": "Robot delay vs tickliness",
+        "unit": "",
+        "bars": [
+          {
+            "label": "No delay",
+            "value": 25
+          },
+          {
+            "label": "100 ms",
+            "value": 45
+          },
+          {
+            "label": "200 ms",
+            "value": 65
+          },
+          {
+            "label": "300 ms",
+            "value": 80
+          }
+        ]
+      }
+    },
+    {
+      "narration": "This system matters far beyond tickling. It lets you tell your own actions apart from the outside world, so you don't flinch at your own footsteps or your own voice.",
+      "visual": {
+        "type": "bullets",
+        "heading": "Why the brain bothers",
+        "items": [
+          "Ignore your own movements",
+          "Spot real surprises",
+          "Know what is you"
+        ]
+      }
+    },
+    {
+      "narration": "Put simply, your brain is built to ignore what it already expects, and to pay close attention to what it doesn't.",
+      "visual": {
+        "type": "quote",
+        "text": "Your brain ignores what it already expects.",
+        "author": "The tickle rule"
+      }
+    },
+    {
+      "narration": "So the next time someone tickles you, blame the surprise. Your brain simply can't see it coming. Follow for more weird brain facts.",
+      "visual": {
+        "type": "outro",
+        "title": "No surprise, no tickle.",
+        "subtitle": "Follow for more brain facts"
+      }
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "engine": "qwen3",
+  "voice": {
+    "engine": "auto",
+    "reference": null,
+    "reference_text": null,
+    "speaker": "Ryan",
+    "instruct": "Playful, energetic, curious science narrator with a smile in the voice.",
+    "language": "English",
+    "model_size": "0.6B",
+    "kokoro_voice": "am_michael",
+    "speed": 1.0,
+    "seed": 1234
+  },
+  "sample_rate": 48000,
+  "duration": 109.451,
+  "chunks": 18,
+  "qc_passed": 18,
+  "seconds_to_generate": 810.7,
+  "wav": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.wav",
+  "mp3": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.mp3",
+  "scenes": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "chunks": [
+        {
+          "text": "Go ahead. Try to tickle yourself right now. Nothing, right?",
+          "start": 0.0,
+          "end": 5.672,
+          "qc": {
+            "seconds": 5.67,
+            "expected": 4.0,
+            "duration_ok": true,
+            "transcript": "Go ahead, try to tickle yourself right now. Nothing, right?",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.41809374999999993,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "Your brain is quietly cancelling the joke before it lands.",
+          "start": 5.952,
+          "end": 9.721,
+          "qc": {
+            "seconds": 3.77,
+            "expected": 4.0,
+            "duration_ok": true,
+            "transcript": "Your brain is quietly cancelling the joke before it lands.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.057781250000000006,
+            "attempts": 2
+          }
+        }
+      ],
+      "end": 9.721
+    },
+    {
+      "index": 1,
+      "start": 10.27125,
+      "chunks": [
+        {
+          "text": "Here is the secret. Every time you move, your brain sends a copy of that command to a prediction centre.",
+          "start": 10.271,
+          "end": 15.994,
+          "qc": {
+            "seconds": 5.72,
+            "expected": 8.0,
+            "duration_ok": true,
+            "transcript": "Here's the secret. Every time you move, your brain sends a copy of that command to a prediction center.",
+            "wer": 0.15,
+            "ok": true,
+            "score": 0.4346458333333334,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "It works out exactly what the touch will feel like, before it even happens.",
+          "start": 16.274,
+          "end": 22.326,
+          "qc": {
+            "seconds": 6.05,
+            "expected": 5.6,
+            "duration_ok": true,
+            "transcript": "It works out exactly what the touch will feel like before it even happens.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.08065476190476199,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 22.326
+    },
+    {
+      "index": 2,
+      "start": 22.87575,
+      "chunks": [
+        {
+          "text": "The star of the show is the cerebellum, a small wrinkled structure at the back of your brain.",
+          "start": 22.876,
+          "end": 29.296,
+          "qc": {
+            "seconds": 6.42,
+            "expected": 7.2,
+            "duration_ok": true,
+            "transcript": "The star of the show is the cerebellum, a small wrinkled structure at the back of your brain.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.10835648148148154,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "When the real touch matches its prediction, it tells the rest of your brain to tone it down.",
+          "start": 29.576,
+          "end": 35.02,
+          "qc": {
+            "seconds": 5.44,
+            "expected": 7.2,
+            "duration_ok": true,
+            "transcript": "When the real touch matches its prediction, it tells the rest of your brain to tone it down.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.24385416666666665,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 35.02
+    },
+    {
+      "index": 3,
+      "start": 35.569833333333335,
+      "chunks": [
+        {
+          "text": "No surprise means no tickle. When someone else tickles you, you can't predict their timing or their direction, and that unpredictability is what makes you squirm.",
+          "start": 35.57,
+          "end": 47.535,
+          "qc": {
+            "seconds": 11.97,
+            "expected": 10.4,
+            "duration_ok": true,
+            "transcript": "No surprise means no tickle. When someone else tickles you, you can't predict their timing or their direction, and that unpredictability is what makes you squirm.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.15054487179487183,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 47.535
+    },
+    {
+      "index": 4,
+      "start": 48.085499999999996,
+      "chunks": [
+        {
+          "text": "Scientists in London tested this with a tickle robot.",
+          "start": 48.085,
+          "end": 51.752,
+          "qc": {
+            "seconds": 3.67,
+            "expected": 3.6,
+            "duration_ok": true,
+            "transcript": "Scientists in London tested this with a tickle robot.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.01854166666666663,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "People moved a handle, and a robot brushed their palm.",
+          "start": 52.032,
+          "end": 57.529,
+          "qc": {
+            "seconds": 5.5,
+            "expected": 4.0,
+            "duration_ok": true,
+            "transcript": "People move the handle, and a robot brush their palm.",
+            "wer": 0.3,
+            "ok": true,
+            "score": 0.6742291666666667,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "Add a delay of just two hundred milliseconds, and suddenly it started to tickle.",
+          "start": 57.809,
+          "end": 64.974,
+          "qc": {
+            "seconds": 7.16,
+            "expected": 5.6,
+            "duration_ok": true,
+            "transcript": "added delay of just 200 milliseconds and suddenly it started to tickle.",
+            "wer": 0.286,
+            "ok": true,
+            "score": 0.5653973214285715,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 64.974
+    },
+    {
+      "index": 5,
+      "start": 65.52379166666665,
+      "chunks": [
+        {
+          "text": "The longer the delay, the more ticklish it felt.",
+          "start": 65.524,
+          "end": 68.53,
+          "qc": {
+            "seconds": 3.01,
+            "expected": 3.6,
+            "duration_ok": true,
+            "transcript": "The longer the delay, the more ticklish it felt.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.1648958333333334,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "Changing the direction of the stroke worked too.",
+          "start": 68.81,
+          "end": 72.412,
+          "qc": {
+            "seconds": 3.6,
+            "expected": 3.2,
+            "duration_ok": true,
+            "transcript": "Change in the direction of the stroke worked too.",
+            "wer": 0.25,
+            "ok": true,
+            "score": 0.37544270833333326,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "Break the prediction, and the sensation comes roaring back.",
+          "start": 72.692,
+          "end": 77.753,
+          "qc": {
+            "seconds": 5.06,
+            "expected": 3.6,
+            "duration_ok": true,
+            "transcript": "Break the prediction and the sensation comes roaring back.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.40594907407407393,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 77.753
+    },
+    {
+      "index": 6,
+      "start": 78.30299999999998,
+      "chunks": [
+        {
+          "text": "This system matters far beyond tickling.",
+          "start": 78.303,
+          "end": 80.81,
+          "qc": {
+            "seconds": 2.51,
+            "expected": 2.4,
+            "duration_ok": true,
+            "transcript": "This system matters far beyond tickling.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.04465277777777776,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "It lets you tell your own actions apart from the outside world, so you don't flinch at your own footsteps or your own voice.",
+          "start": 81.09,
+          "end": 88.359,
+          "qc": {
+            "seconds": 7.27,
+            "expected": 9.6,
+            "duration_ok": true,
+            "transcript": "It lets you tell your own actions apart from the outside world so you don't flinch at your own footsteps or your own voice.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.2428689236111111,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 88.359
+    },
+    {
+      "index": 7,
+      "start": 88.90862499999997,
+      "chunks": [
+        {
+          "text": "Put simply, your brain is built to ignore what it already expects, and to pay close attention to what it doesn't.",
+          "start": 88.909,
+          "end": 95.885,
+          "qc": {
+            "seconds": 6.98,
+            "expected": 8.4,
+            "duration_ok": true,
+            "transcript": "Put simply, your brain is built to ignore what it already expects and to pay close attention to what it doesn't.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.1694246031746032,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 95.885
+    },
+    {
+      "index": 8,
+      "start": 96.4354583333333,
+      "chunks": [
+        {
+          "text": "So the next time someone tickles you, blame the surprise.",
+          "start": 96.435,
+          "end": 100.612,
+          "qc": {
+            "seconds": 4.18,
+            "expected": 4.0,
+            "duration_ok": true,
+            "transcript": "So the next time someone tickles you, blame the surprise.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.0441562499999999,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "Your brain simply can't see it coming. Follow for more weird brain facts.",
+          "start": 100.892,
+          "end": 109.451,
+          "qc": {
+            "seconds": 8.56,
+            "expected": 5.2,
+            "duration_ok": true,
+            "transcript": "Hmm. Your brain simply can't see it coming. Follow for more weird brain facts.",
+            "wer": 0.077,
+            "ok": true,
+            "score": 0.7229214743589741,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 109.451
+    }
+  ]
+}
