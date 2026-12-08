@@ -26,21 +26,22 @@ const presentation = (t: SceneProps["transition"], i: number) => {
 
 const Captions: React.FC<{ pages: CaptionPage[]; accent: string }> = ({ pages, accent }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
   const page = pages.find((p) => frame >= p.start && frame < p.end);
   if (!page) return null;
   const pin = spring({ frame: frame - page.start, fps, config: { damping: 18 }, durationInFrames: 10 });
+  const vert = height > width;
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 70 }}>
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: vert ? 380 : 70, padding: vert ? "0 60px 380px" : undefined }}>
       <div
         style={{
-          maxWidth: 1500,
+          maxWidth: vert ? 960 : 1500,
           padding: "18px 36px",
           borderRadius: 22,
           background: "rgba(5,8,20,0.72)",
           fontFamily: "Inter, sans-serif",
-          fontWeight: 600,
-          fontSize: 48,
+          fontWeight: vert ? 800 : 600,
+          fontSize: vert ? 62 : 48,
           lineHeight: 1.3,
           textAlign: "center",
           color: "white",
@@ -53,7 +54,7 @@ const Captions: React.FC<{ pages: CaptionPage[]; accent: string }> = ({ pages, a
           const said = frame >= w.end;
           return (
             <span key={i} style={{ color: active ? accent : said ? "white" : "rgba(255,255,255,0.62)", display: "inline-block", margin: "0 7px", transform: `scale(${active ? 1.06 : 1})` }}>
-              {w.text}
+              {vert ? w.text.toUpperCase() : w.text}
             </span>
           );
         })}
@@ -89,6 +90,9 @@ export const Video: React.FC<VideoProps> = (props) => {
           })}
         </TransitionSeries>
         {props.showCaptions && <Captions pages={props.captions} accent={props.theme.accent} />}
+        {props.height > props.width && (
+          <div style={{ position: "absolute", top: 0, left: 0, height: 10, width: `${(100 * frame) / durationInFrames}%`, background: `linear-gradient(90deg, ${props.theme.accent}, ${props.theme.accent2})` }} />
+        )}
       </AbsoluteFill>
     </AbsoluteFill>
   );

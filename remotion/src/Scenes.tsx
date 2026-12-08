@@ -11,18 +11,26 @@ type Ctx = { theme: Theme; s0: number; s1: number };
 // Frame (scene-local) at which the i-th of n items appears, spread across the narration.
 const revealAt = (i: number, n: number, { s0, s1 }: Ctx) => Math.round(s0 + 6 + ((s1 - s0) * 0.75 * i) / Math.max(1, n));
 
+// Vertical (reel) mode: height > width.
+const useV = () => {
+  const { width, height } = useVideoConfig();
+  return height > width;
+};
+
 const useEnter = (delay: number, damping = 14) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return spring({ frame: frame - delay, fps, config: { damping, mass: 0.8 } });
 };
 
-const Heading: React.FC<{ text: string; ctx: Ctx; size?: number }> = ({ text, ctx, size = 76 }) => {
+const Heading: React.FC<{ text: string; ctx: Ctx; size?: number }> = ({ text, ctx, size: sz = 76 }) => {
+  const v = useV();
+  const size = v ? Math.max(sz, 84) : sz;
   const p = useEnter(4);
   const frame = useCurrentFrame();
   const bar = interpolate(frame, [8, 30], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
   return (
-    <div style={{ marginBottom: 56 }}>
+    <div style={{ marginBottom: v ? 70 : 56 }}>
       <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: size, color: ctx.theme.text, letterSpacing: -1.5, lineHeight: 1.08, textWrap: "balance", opacity: p, transform: `translateY(${(1 - p) * 40}px)` } as React.CSSProperties}>
         {text}
       </div>
@@ -31,9 +39,10 @@ const Heading: React.FC<{ text: string; ctx: Ctx; size?: number }> = ({ text, ct
   );
 };
 
-const Panel: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <AbsoluteFill style={{ padding: "110px 150px 200px", display: "flex", flexDirection: "column", justifyContent: "center" }}>{children}</AbsoluteFill>
-);
+const Panel: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const v = useV();
+  return <AbsoluteFill style={{ padding: v ? "200px 80px 640px" : "110px 150px 200px", display: "flex", flexDirection: "column", justifyContent: "center" }}>{children}</AbsoluteFill>;
+};
 
 // ---------------------------------------------------------------- title
 const Title: React.FC<{ v: any; ctx: Ctx }> = ({ v, ctx }) => {
@@ -41,9 +50,10 @@ const Title: React.FC<{ v: any; ctx: Ctx }> = ({ v, ctx }) => {
   const { fps } = useVideoConfig();
   const words = String(v.title).split(" ");
   const ring = interpolate(frame, [0, 60], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+  const vert = useV();
   return (
-    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", textAlign: "center", padding: "0 160px 120px" }}>
-      <svg width={900} height={900} style={{ position: "absolute", opacity: 0.5, transform: `rotate(${frame * 0.3}deg)` }}>
+    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", textAlign: "center", padding: vert ? "0 70px 380px" : "0 160px 120px" }}>
+      <svg width={900} height={900} style={{ position: "absolute", opacity: 0.5, marginTop: vert ? -183 : 0, transform: `rotate(${frame * 0.3}deg)` }}>
         <circle cx={450} cy={450} r={400} stroke={ctx.theme.accent} strokeWidth={3} fill="none" strokeDasharray={`${2513 * ring} 2513`} />
         <circle cx={450} cy={450} r={340} stroke={ctx.theme.accent2} strokeWidth={2} fill="none" strokeDasharray="6 18" opacity={ring} />
       </svg>
@@ -52,7 +62,7 @@ const Title: React.FC<{ v: any; ctx: Ctx }> = ({ v, ctx }) => {
           {v.kicker}
         </div>
       )}
-      <div style={{ fontFamily: HEAD, fontWeight: 900, fontSize: words.join(" ").length > 28 ? 96 : 124, lineHeight: 1.04, color: ctx.theme.text, letterSpacing: -2, textWrap: "balance" } as React.CSSProperties}>
+      <div style={{ fontFamily: HEAD, fontWeight: 900, fontSize: vert ? 118 : words.join(" ").length > 28 ? 96 : 124, lineHeight: 1.04, color: ctx.theme.text, letterSpacing: -2, textWrap: "balance" } as React.CSSProperties}>
         {words.map((w, i) => {
           const p = spring({ frame: frame - 6 - i * 4, fps, config: { damping: 12 } });
           return (
@@ -85,7 +95,7 @@ const Bullets: React.FC<{ v: any; ctx: Ctx }> = ({ v, ctx }) => {
             <div style={{ width: 64, height: 64, borderRadius: 18, marginRight: 32, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: HEAD, fontWeight: 800, fontSize: 30, color: ctx.theme.bg1, background: `linear-gradient(135deg, ${ctx.theme.accent}, ${ctx.theme.accent2})`, transform: `scale(${p})` }}>
               {i + 1}
             </div>
-            <div style={{ fontFamily: BODY, fontWeight: 500, fontSize: 48, color: ctx.theme.text, lineHeight: 1.2 }}>{it}</div>
+            <div style={{ fontFamily: BODY, fontWeight: 500, fontSize: useV() ? 56 : 48, color: ctx.theme.text, lineHeight: 1.2 }}>{it}</div>
           </div>
         );
       })}
@@ -99,9 +109,10 @@ const Stat: React.FC<{ v: any; ctx: Ctx }> = ({ v, ctx }) => {
   const prog = interpolate(frame, [ctx.s0, ctx.s0 + 50], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
   const val = (v.value * prog).toFixed(v.decimals ?? 0);
   const pct = Math.min(1, Math.abs(v.value) / (v.suffix === "%" ? 100 : Math.abs(v.value))) * prog;
+  const vert = useV();
   return (
-    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", paddingBottom: 120 }}>
-      <svg width={860} height={860} style={{ position: "absolute", transform: "rotate(-90deg)" }}>
+    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", paddingBottom: vert ? 440 : 120 }}>
+      <svg width={860} height={860} style={{ position: "absolute", transform: "rotate(-90deg)", marginTop: vert ? -205 : 0 }}>
         <circle cx={430} cy={430} r={400} stroke={ctx.theme.text} strokeOpacity={0.1} strokeWidth={26} fill="none" />
         <circle cx={430} cy={430} r={400} stroke={ctx.theme.accent} strokeWidth={26} fill="none" strokeLinecap="round" strokeDasharray={`${2513 * pct} 2513`} />
       </svg>
@@ -124,7 +135,7 @@ const Quote: React.FC<{ v: any; ctx: Ctx }> = ({ v, ctx }) => {
   return (
     <Panel>
       <div style={{ fontFamily: HEAD, fontSize: 260, lineHeight: 0.6, color: ctx.theme.accent, opacity: mark, transform: `scale(${mark})`, transformOrigin: "left top" }}>“</div>
-      <div style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 64, lineHeight: 1.25, color: ctx.theme.text, maxWidth: 1500 }}>
+      <div style={{ fontFamily: HEAD, fontWeight: 700, fontSize: useV() ? 88 : 64, lineHeight: 1.2, color: ctx.theme.text, maxWidth: 1500 }}>
         {v.text.slice(0, chars)}
         <span style={{ opacity: frame % 30 < 15 && chars < v.text.length ? 1 : 0, color: ctx.theme.accent }}>|</span>
       </div>
@@ -141,6 +152,27 @@ const Steps: React.FC<{ v: any; ctx: Ctx }> = ({ v, ctx }) => {
   const n = steps.length;
   const last = revealAt(n - 1, n, ctx);
   const line = interpolate(frame, [ctx.s0, last + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  if (useV())
+    return (
+      <Panel>
+        <Heading text={v.heading} ctx={ctx} />
+        <div style={{ position: "relative" }}>
+          <div style={{ position: "absolute", left: 46, top: 46, bottom: 46, width: 6, background: `${ctx.theme.text}22`, borderRadius: 3 }} />
+          <div style={{ position: "absolute", left: 46, top: 46, height: `calc((100% - 92px) * ${line})`, width: 6, background: `linear-gradient(180deg, ${ctx.theme.accent}, ${ctx.theme.accent2})`, borderRadius: 3 }} />
+          {steps.map((s, i) => {
+            const p = spring({ frame: frame - revealAt(i, n, ctx), fps, config: { damping: 11 } });
+            return (
+              <div key={i} style={{ display: "flex", alignItems: "center", marginBottom: i < n - 1 ? 64 : 0 }}>
+                <div style={{ width: 98, height: 98, flexShrink: 0, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: ctx.theme.bg1, border: `6px solid ${i % 2 ? ctx.theme.accent2 : ctx.theme.accent}`, fontFamily: HEAD, fontWeight: 800, fontSize: 40, color: ctx.theme.text, transform: `scale(${p})`, position: "relative" }}>
+                  {i + 1}
+                </div>
+                <div style={{ fontFamily: BODY, fontWeight: 600, fontSize: 54, color: ctx.theme.text, marginLeft: 40, opacity: p, transform: `translateX(${(1 - p) * 60}px)` }}>{s}</div>
+              </div>
+            );
+          })}
+        </div>
+      </Panel>
+    );
   return (
     <Panel>
       <Heading text={v.heading} ctx={ctx} />
@@ -171,15 +203,16 @@ const Steps: React.FC<{ v: any; ctx: Ctx }> = ({ v, ctx }) => {
 const Compare: React.FC<{ v: any; ctx: Ctx }> = ({ v, ctx }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const vert = useV();
   const col = (side: any, i: number) => {
     const at = i === 0 ? ctx.s0 : Math.round(ctx.s0 + (ctx.s1 - ctx.s0) * 0.4);
     const p = spring({ frame: frame - at, fps, config: { damping: 15 } });
     const c = i === 0 ? ctx.theme.accent : ctx.theme.accent2;
     return (
-      <div style={{ flex: 1, padding: 54, borderRadius: 32, background: `${ctx.theme.text}0d`, border: `2px solid ${c}66`, opacity: p, transform: `translateX(${(1 - p) * (i === 0 ? -120 : 120)}px)` }}>
-        <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 52, color: c, marginBottom: 30 }}>{side.title}</div>
+      <div style={{ flex: 1, padding: vert ? "40px 50px" : 54, borderRadius: 32, background: `${ctx.theme.text}0d`, border: `2px solid ${c}66`, opacity: p, transform: vert ? `translateY(${(1 - p) * 80}px) scale(${0.9 + 0.1 * p})` : `translateX(${(1 - p) * (i === 0 ? -120 : 120)}px)` }}>
+        <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: vert ? 58 : 52, color: c, marginBottom: vert ? 20 : 30 }}>{side.title}</div>
         {side.points.map((pt: string, j: number) => (
-          <div key={j} style={{ fontFamily: BODY, fontSize: 38, color: ctx.theme.text, marginBottom: 20, opacity: interpolate(frame, [at + 10 + j * 8, at + 20 + j * 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
+          <div key={j} style={{ fontFamily: BODY, fontSize: vert ? 46 : 38, color: ctx.theme.text, marginBottom: 20, opacity: interpolate(frame, [at + 10 + j * 8, at + 20 + j * 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
             • {pt}
           </div>
         ))}
@@ -189,9 +222,9 @@ const Compare: React.FC<{ v: any; ctx: Ctx }> = ({ v, ctx }) => {
   return (
     <Panel>
       {v.heading && <Heading text={v.heading} ctx={ctx} size={64} />}
-      <div style={{ display: "flex", gap: 60, alignItems: "stretch" }}>
+      <div style={{ display: "flex", flexDirection: vert ? "column" : "row", gap: vert ? 28 : 60, alignItems: "stretch" }}>
         {col(v.left, 0)}
-        <div style={{ alignSelf: "center", fontFamily: HEAD, fontWeight: 900, fontSize: 50, color: ctx.theme.muted }}>VS</div>
+        <div style={{ alignSelf: "center", fontFamily: HEAD, fontWeight: 900, fontSize: vert ? 60 : 50, color: ctx.theme.muted }}>VS</div>
         {col(v.right, 1)}
       </div>
     </Panel>
@@ -206,7 +239,7 @@ const Chart: React.FC<{ v: any; ctx: Ctx }> = ({ v, ctx }) => {
   return (
     <Panel>
       <Heading text={v.heading} ctx={ctx} size={64} />
-      <div style={{ display: "flex", alignItems: "flex-end", gap: 50, height: 460 }}>
+      <div style={{ display: "flex", alignItems: "flex-end", gap: useV() ? 28 : 50, height: useV() ? 640 : 460 }}>
         {bars.map((b, i) => {
           const at = revealAt(i, bars.length, ctx);
           const p = interpolate(frame, [at, at + 30], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.back(1.4)) });
@@ -231,6 +264,26 @@ const Icons: React.FC<{ v: any; ctx: Ctx }> = ({ v, ctx }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const items = v.items ?? [];
+  const vert = useV();
+  if (vert)
+    return (
+      <Panel>
+        <Heading text={v.heading} ctx={ctx} />
+        {items.map((it: any, i: number) => {
+          const at = revealAt(i, items.length, ctx);
+          const p = spring({ frame: frame - at, fps, config: { damping: 12 } });
+          const draw = interpolate(frame, [at, at + 35], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+          return (
+            <div key={i} style={{ display: "flex", alignItems: "center", padding: "30px 40px", marginBottom: 28, borderRadius: 32, background: `${ctx.theme.text}0d`, border: `2px solid ${(i % 2 ? ctx.theme.accent2 : ctx.theme.accent)}44`, opacity: p, transform: `translateX(${(1 - p) * (i % 2 ? 120 : -120)}px)` }}>
+              <div style={{ transform: `rotate(${(1 - p) * -20}deg)`, flexShrink: 0 }}>
+                <Icon name={it.icon} size={110} color={i % 2 ? ctx.theme.accent2 : ctx.theme.accent} progress={draw} />
+              </div>
+              <div style={{ fontFamily: BODY, fontWeight: 600, fontSize: 54, color: ctx.theme.text, marginLeft: 40 }}>{it.label}</div>
+            </div>
+          );
+        })}
+      </Panel>
+    );
   return (
     <Panel>
       <Heading text={v.heading} ctx={ctx} />
@@ -258,9 +311,10 @@ const Outro: React.FC<{ v: any; ctx: Ctx }> = ({ v, ctx }) => {
   const frame = useCurrentFrame();
   const p = useEnter(4, 10);
   const pulse = 1 + 0.03 * Math.sin(frame / 6);
+  const vert = useV();
   return (
-    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", textAlign: "center", paddingBottom: 120 }}>
-      <div style={{ fontFamily: HEAD, fontWeight: 900, fontSize: 110, color: ctx.theme.text, opacity: p, transform: `scale(${(0.7 + 0.3 * p) * pulse})`, letterSpacing: -2, padding: "0 140px" }}>{v.title}</div>
+    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", textAlign: "center", paddingBottom: vert ? 420 : 120 }}>
+      <div style={{ fontFamily: HEAD, fontWeight: 900, fontSize: vert ? 120 : 110, lineHeight: 1.05, color: ctx.theme.text, opacity: p, transform: `scale(${(0.7 + 0.3 * p) * pulse})`, letterSpacing: -2, padding: vert ? "0 70px" : "0 140px", textWrap: "balance" } as React.CSSProperties}>{v.title}</div>
       {v.subtitle && <div style={{ fontFamily: BODY, fontSize: 42, color: ctx.theme.accent, marginTop: 30, opacity: useEnter(18) }}>{v.subtitle}</div>}
     </AbsoluteFill>
   );
