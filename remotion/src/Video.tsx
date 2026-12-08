@@ -26,21 +26,22 @@ const presentation = (t: SceneProps["transition"], i: number) => {
 
 const Captions: React.FC<{ pages: CaptionPage[]; accent: string }> = ({ pages, accent }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const V = height > width;
   const page = pages.find((p) => frame >= p.start && frame < p.end);
   if (!page) return null;
   const pin = spring({ frame: frame - page.start, fps, config: { damping: 18 }, durationInFrames: 10 });
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 70 }}>
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: V ? 400 : 70 }}>
       <div
         style={{
-          maxWidth: 1500,
+          maxWidth: V ? 940 : 1500,
           padding: "18px 36px",
           borderRadius: 22,
           background: "rgba(5,8,20,0.72)",
           fontFamily: "Inter, sans-serif",
-          fontWeight: 600,
-          fontSize: 48,
+          fontWeight: V ? 800 : 600,
+          fontSize: V ? 62 : 48,
           lineHeight: 1.3,
           textAlign: "center",
           color: "white",
@@ -52,7 +53,7 @@ const Captions: React.FC<{ pages: CaptionPage[]; accent: string }> = ({ pages, a
           const active = frame >= w.start && frame < w.end;
           const said = frame >= w.end;
           return (
-            <span key={i} style={{ color: active ? accent : said ? "white" : "rgba(255,255,255,0.62)", display: "inline-block", margin: "0 7px", transform: `scale(${active ? 1.06 : 1})` }}>
+            <span key={i} style={{ color: active ? accent : said ? "white" : "rgba(255,255,255,0.62)", display: "inline-block", margin: V ? "0 13px" : "0 7px", transform: `scale(${active ? 1.08 : 1})` }}>
               {w.text}
             </span>
           );

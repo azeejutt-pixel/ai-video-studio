@@ -22,7 +22,7 @@ def verify(path: str) -> dict:
     v = next(s for s in info["streams"] if s["codec_type"] == "video")
     a = next((s for s in info["streams"] if s["codec_type"] == "audio"), None)
     checks = {
-        "1080p": (int(v["width"]), int(v["height"])) == (1920, 1080),
+        "1080p": (int(v["width"]), int(v["height"])) in ((1920, 1080), (1080, 1920)),
         "h264": v["codec_name"] == "h264",
         "has_audio": a is not None,
         "av_length_match": a is not None and abs(float(v["duration"]) - float(a["duration"])) < 0.15,

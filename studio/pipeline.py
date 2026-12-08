@@ -7,6 +7,7 @@ Job file schema (see jobs/example.json):
   "voice": {"engine": "auto", "reference": "voices/me.wav", "reference_text": "...", ...},
   "music": {"mood": "calm|upbeat|inspiring|dramatic|tech|none", "volume": 0.16},
   "captions": true,
+  "format": "landscape" | "vertical",   # vertical = 1080x1920 reel / short
   "scenes": [
     {"narration": "...", "visual": {"type": "title", ...}, "transition": "fade|slide|wipe", "sfx": "auto|none|whoosh|ding|..."}
   ]
@@ -208,14 +209,16 @@ def produce(job: dict, outdir: Path | None = None, skip_render: bool = False) ->
 
     log("stage 2/4: timeline, captions, sound design")
     scenes, total, cues = build_timeline(job, narr)
-    captions = build_captions(narr)
+    vertical = job.get("format") == "vertical"
+    W, H = (1080, 1920) if vertical else (1920, 1080)
+    captions = build_captions(narr, max_words=4 if vertical else 7)
     write_srt(captions, outdir / "subtitles.srt")
     theme = job.get("theme", "midnight")
     props = {
         "title": title,
         "fps": FPS,
-        "width": 1920,
-        "height": 1080,
+        "width": W,
+        "height": H,
         "durationInFrames": total,
         "transitionFrames": TRANS,
         "theme": THEMES.get(theme, THEMES["midnight"]) if isinstance(theme, str) else theme,
@@ -229,7 +232,7 @@ def produce(job: dict, outdir: Path | None = None, skip_render: bool = False) ->
 
     result = {"title": title, "outdir": str(outdir), "duration": round(total / FPS, 2), "engine": narr["engine"], "narration_wav": narr["wav"], "narration_mp3": narr["mp3"], "soundtrack": str(soundtrack), "subtitles": str(outdir / "subtitles.srt")}
     if not skip_render:
-        log(f"stage 3/4: rendering {total} frames at 1920x1080")
+        log(f"stage 3/4: rendering {total} frames at {W}x{H}")
         silent = outdir / "video_silent.mp4"
         render(props_path, silent)
         log("stage 4/4: muxing audio")
