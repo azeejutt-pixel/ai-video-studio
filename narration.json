@@ -1,0 +1,439 @@
+{
+  "engine": "qwen3",
+  "voice": {
+    "engine": "auto",
+    "reference": null,
+    "reference_text": null,
+    "speaker": "Ryan",
+    "instruct": "Energetic, playful science storyteller for a short social video. Natural, conversational, with punchy emphasis.",
+    "language": "English",
+    "model_size": "1.7B",
+    "kokoro_voice": "am_michael",
+    "speed": 1.0,
+    "seed": 1234
+  },
+  "sample_rate": 48000,
+  "duration": 128.25,
+  "chunks": 23,
+  "qc_passed": 22,
+  "seconds_to_generate": 1263.5,
+  "wav": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.wav",
+  "mp3": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.mp3",
+  "scenes": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "chunks": [
+        {
+          "text": "Stop. That onion on your cutting board is not as innocent as it looks.",
+          "start": 0.0,
+          "end": 4.245,
+          "qc": {
+            "seconds": 4.24,
+            "expected": 5.6,
+            "duration_ok": true,
+            "transcript": "Stop! That onion on your cutting board is not as innocent as it looks!",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.24203124999999995,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "The moment your knife goes in, it fires a chemical weapon straight at your eyes.",
+          "start": 4.525,
+          "end": 8.73,
+          "qc": {
+            "seconds": 4.21,
+            "expected": 6.0,
+            "duration_ok": true,
+            "transcript": "The moment your knife goes in, it fires a chemical weapon straight at your eyes.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.29915277777777777,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "And there is a ridiculously easy way to disarm it.",
+          "start": 9.01,
+          "end": 12.953,
+          "qc": {
+            "seconds": 3.94,
+            "expected": 4.0,
+            "duration_ok": true,
+            "transcript": "And there is a ridiculously easy way to disarm it.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.014197916666666699,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 12.953
+    },
+    {
+      "index": 1,
+      "start": 13.502916666666668,
+      "chunks": [
+        {
+          "text": "Onions grow underground, where hungry animals and insects love to take a bite.",
+          "start": 13.503,
+          "end": 18.505,
+          "qc": {
+            "seconds": 5.0,
+            "expected": 5.2,
+            "duration_ok": true,
+            "transcript": "Onions grow underground, where hungry animals and insects love to take a bite.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.03810897435897447,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "So the onion packs its cells with a hidden defence system that only switches on when it gets damaged.",
+          "start": 18.785,
+          "end": 24.984,
+          "qc": {
+            "seconds": 6.2,
+            "expected": 7.6,
+            "duration_ok": true,
+            "transcript": "So, the onion packs it sells with a hidden defense system that only switches on when it gets damaged.",
+            "wer": 0.158,
+            "ok": true,
+            "score": 0.3423311403508772,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 24.984
+    },
+    {
+      "index": 2,
+      "start": 25.533833333333337,
+      "chunks": [
+        {
+          "text": "Here is how it works. Inside each cell, sulfur compounds are stored apart from an enzyme.",
+          "start": 25.534,
+          "end": 31.401,
+          "qc": {
+            "seconds": 5.87,
+            "expected": 6.4,
+            "duration_ok": true,
+            "transcript": "Here's how it works. Inside each cell, sulfur compounds are stored apart from an enzyme.",
+            "wer": 0.125,
+            "ok": true,
+            "score": 0.2083203125000001,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "When you slice, the cells burst, the two mix, and the enzyme gets to work.",
+          "start": 31.681,
+          "end": 36.772,
+          "qc": {
+            "seconds": 5.09,
+            "expected": 6.0,
+            "duration_ok": true,
+            "transcript": "When you slice, the cells burst, the two mix and the enzyme gets to work.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.15147222222222215,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "A second enzyme then turns the result into an irritating gas.",
+          "start": 37.052,
+          "end": 41.338,
+          "qc": {
+            "seconds": 4.29,
+            "expected": 4.4,
+            "duration_ok": true,
+            "transcript": "A second enzyme then turns the result into an irritating gas.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.02579545454545458,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 41.338
+    },
+    {
+      "index": 3,
+      "start": 41.88825,
+      "chunks": [
+        {
+          "text": "That gas has a real tongue twister of a name, so scientists simply call it the lachrymatory factor.",
+          "start": 41.888,
+          "end": 49.539,
+          "qc": {
+            "seconds": 7.65,
+            "expected": 7.2,
+            "duration_ok": true,
+            "transcript": "That gas has a real tongue twister of a name, so scientists simply call it the lacriminatory factor.",
+            "wer": 0.056,
+            "ok": true,
+            "score": 0.11857523148148141,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "Lachrymatory just means tear making.",
+          "start": 49.819,
+          "end": 52.343,
+          "qc": {
+            "seconds": 2.52,
+            "expected": 2.0,
+            "duration_ok": true,
+            "transcript": "Lack Rheumatoid just means tear making.",
+            "wer": 0.4,
+            "ok": false,
+            "score": 0.6622916666666666,
+            "attempts": 4
+          }
+        }
+      ],
+      "end": 52.343
+    },
+    {
+      "index": 4,
+      "start": 52.893375,
+      "chunks": [
+        {
+          "text": "And it is fast. The gas drifts up and reaches its peak about thirty seconds after you cut.",
+          "start": 52.893,
+          "end": 59.094,
+          "qc": {
+            "seconds": 6.2,
+            "expected": 7.2,
+            "duration_ok": true,
+            "transcript": "And it is fast! The gas drifts up and reaches its peak about 30 seconds after you cut.",
+            "wer": 0.056,
+            "ok": true,
+            "score": 0.19484837962962964,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 59.094
+    },
+    {
+      "index": 5,
+      "start": 59.64366666666666,
+      "chunks": [
+        {
+          "text": "When it touches the moist surface of your eye, it irritates the nerve endings.",
+          "start": 59.644,
+          "end": 64.477,
+          "qc": {
+            "seconds": 4.83,
+            "expected": 5.6,
+            "duration_ok": true,
+            "transcript": "When it touches the moist surface of your eye, it irritates the nerve endings.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.1368377976190476,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "Your brain sounds the alarm, and your tear glands flood the eye to wash the intruder away.",
+          "start": 64.757,
+          "end": 71.345,
+          "qc": {
+            "seconds": 6.59,
+            "expected": 6.8,
+            "duration_ok": true,
+            "transcript": "Your brain sounds the alarm, and your tear glands flood the eye to wash the intruder away.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.031188725490196058,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "Those tears are not sadness. They are a rinse cycle.",
+          "start": 71.625,
+          "end": 76.627,
+          "qc": {
+            "seconds": 5.0,
+            "expected": 4.0,
+            "duration_ok": true,
+            "transcript": "Those tears are not sadness. They are a rinse cycle.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.2504375000000001,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 76.627
+    },
+    {
+      "index": 6,
+      "start": 77.17704166666667,
+      "chunks": [
+        {
+          "text": "Now the fix. Chill your onion first. Cold slows chemical reactions down, so the enzymes work sluggishly.",
+          "start": 77.177,
+          "end": 85.302,
+          "qc": {
+            "seconds": 8.12,
+            "expected": 6.8,
+            "duration_ok": true,
+            "transcript": "Now the fix. Chill your onion first. Cold slow's chemical reactions down so the enzymes work sluggishly.",
+            "wer": 0.059,
+            "ok": true,
+            "score": 0.2537732843137255,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "And a cold onion lets off less vapour, so less gas floats up to your face.",
+          "start": 85.582,
+          "end": 90.576,
+          "qc": {
+            "seconds": 4.99,
+            "expected": 6.4,
+            "duration_ok": true,
+            "transcript": "and a cold onion lets off less vapor, so less gas floats up to your face.",
+            "wer": 0.062,
+            "ok": true,
+            "score": 0.2815442708333334,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 90.576
+    },
+    {
+      "index": 7,
+      "start": 91.12641666666667,
+      "chunks": [
+        {
+          "text": "About thirty minutes in the fridge, or ten minutes in the freezer, makes a real difference.",
+          "start": 91.126,
+          "end": 97.526,
+          "qc": {
+            "seconds": 6.4,
+            "expected": 6.4,
+            "duration_ok": true,
+            "transcript": "About 30 minutes in the fridge or 10 minutes in the freezer makes a real difference.",
+            "wer": 0.125,
+            "ok": true,
+            "score": 0.12504557291666665,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "Just do not forget it in there, or it turns mushy.",
+          "start": 97.806,
+          "end": 101.04,
+          "qc": {
+            "seconds": 3.23,
+            "expected": 4.4,
+            "duration_ok": true,
+            "transcript": "Just do not forget it in there or it turns mushy.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.26494318181818194,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 101.04
+    },
+    {
+      "index": 8,
+      "start": 101.59037500000001,
+      "chunks": [
+        {
+          "text": "Want to go further? Use a sharp knife, because a dull one crushes more cells.",
+          "start": 101.59,
+          "end": 106.523,
+          "qc": {
+            "seconds": 4.93,
+            "expected": 6.0,
+            "duration_ok": true,
+            "transcript": "Want to go further? Use a sharp knife because a dolt wind crushes more cells.",
+            "wer": 0.133,
+            "ok": true,
+            "score": 0.3108263888888888,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "Cut the root end last, since it is packed with those compounds.",
+          "start": 106.803,
+          "end": 111.206,
+          "qc": {
+            "seconds": 4.4,
+            "expected": 4.8,
+            "duration_ok": true,
+            "transcript": "Cut the root and last since it is packed with those compounds.",
+            "wer": 0.083,
+            "ok": true,
+            "score": 0.16584722222222226,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "And let a fan blow the gas away from you.",
+          "start": 111.486,
+          "end": 115.447,
+          "qc": {
+            "seconds": 3.96,
+            "expected": 4.0,
+            "duration_ok": true,
+            "transcript": "and let a fan blow the gas away from you.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.00967708333333328,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 115.447
+    },
+    {
+      "index": 9,
+      "start": 115.99704166666668,
+      "chunks": [
+        {
+          "text": "So next time an onion makes you cry, remember. It is not personal. It is chemistry. Chill it, and win.",
+          "start": 115.997,
+          "end": 124.913,
+          "qc": {
+            "seconds": 8.92,
+            "expected": 8.0,
+            "duration_ok": true,
+            "transcript": "So, next time an onion makes you cry, remember, it is not personal, it is chemistry, chill it and win.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.11455208333333333,
+            "attempts": 1
+          }
+        },
+        {
+          "text": "Follow for more everyday science.",
+          "start": 125.193,
+          "end": 128.25,
+          "qc": {
+            "seconds": 3.06,
+            "expected": 2.0,
+            "duration_ok": true,
+            "transcript": "Follow for more everyday science.",
+            "wer": 0.0,
+            "ok": true,
+            "score": 0.5280625000000001,
+            "attempts": 1
+          }
+        }
+      ],
+      "end": 128.25
+    }
+  ]
+}

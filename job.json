@@ -1,0 +1,167 @@
+{
+  "title": "Why Onions Make You Cry",
+  "format": "vertical",
+  "theme": "sunset",
+  "voice": {
+    "engine": "auto",
+    "speaker": "Ryan",
+    "instruct": "Energetic, playful science storyteller for a short social video. Natural, conversational, with punchy emphasis.",
+    "model_size": "1.7B",
+    "kokoro_voice": "am_michael"
+  },
+  "music": {
+    "mood": "upbeat",
+    "volume": 0.14
+  },
+  "captions": true,
+  "scenes": [
+    {
+      "narration": "Stop. That onion on your cutting board is not as innocent as it looks. The moment your knife goes in, it fires a chemical weapon straight at your eyes. And there is a ridiculously easy way to disarm it.",
+      "visual": {
+        "type": "title",
+        "icon": "onion",
+        "kicker": "Wait, what?",
+        "title": "Your onion is fighting back",
+        "subtitle": "And you can stop it"
+      }
+    },
+    {
+      "narration": "Onions grow underground, where hungry animals and insects love to take a bite. So the onion packs its cells with a hidden defence system that only switches on when it gets damaged.",
+      "visual": {
+        "type": "icons",
+        "heading": "A built-in defence",
+        "items": [
+          {
+            "icon": "onion",
+            "label": "Onion"
+          },
+          {
+            "icon": "bug",
+            "label": "Hungry pests"
+          },
+          {
+            "icon": "shield",
+            "label": "Defence"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "Here is how it works. Inside each cell, sulfur compounds are stored apart from an enzyme. When you slice, the cells burst, the two mix, and the enzyme gets to work. A second enzyme then turns the result into an irritating gas.",
+      "visual": {
+        "type": "steps",
+        "heading": "Slice, and the trap springs",
+        "steps": [
+          "Knife bursts cells",
+          "Enzyme meets sulfur",
+          "Second enzyme",
+          "Irritating gas"
+        ],
+        "icons": [
+          "knife",
+          "atom",
+          "atom",
+          "gas"
+        ]
+      }
+    },
+    {
+      "narration": "That gas has a real tongue twister of a name, so scientists simply call it the lachrymatory factor. Lachrymatory just means tear making.",
+      "visual": {
+        "type": "quote",
+        "text": "Lachrymatory factor = the tear maker",
+        "author": "syn-propanethial-S-oxide"
+      }
+    },
+    {
+      "narration": "And it is fast. The gas drifts up and reaches its peak about thirty seconds after you cut.",
+      "visual": {
+        "type": "stat",
+        "icon": "gas",
+        "value": 30,
+        "suffix": " sec",
+        "label": "Until the gas peaks",
+        "caption": "after the first cut"
+      }
+    },
+    {
+      "narration": "When it touches the moist surface of your eye, it irritates the nerve endings. Your brain sounds the alarm, and your tear glands flood the eye to wash the intruder away. Those tears are not sadness. They are a rinse cycle.",
+      "visual": {
+        "type": "steps",
+        "heading": "Why your eyes water",
+        "steps": [
+          "Gas hits your eye",
+          "Nerves fire",
+          "Brain alarm",
+          "Tears flush it out"
+        ],
+        "icons": [
+          "eye",
+          "bolt",
+          "brain",
+          "drop"
+        ]
+      }
+    },
+    {
+      "narration": "Now the fix. Chill your onion first. Cold slows chemical reactions down, so the enzymes work sluggishly. And a cold onion lets off less vapour, so less gas floats up to your face.",
+      "visual": {
+        "type": "compare",
+        "heading": "The chill trick",
+        "left": {
+          "title": "Room temp",
+          "icon": "flame",
+          "points": [
+            "Fast enzymes",
+            "More gas rises"
+          ]
+        },
+        "right": {
+          "title": "Chilled",
+          "icon": "snowflake",
+          "points": [
+            "Slow enzymes",
+            "Less gas rises"
+          ]
+        }
+      }
+    },
+    {
+      "narration": "About thirty minutes in the fridge, or ten minutes in the freezer, makes a real difference. Just do not forget it in there, or it turns mushy.",
+      "visual": {
+        "type": "stat",
+        "icon": "snowflake",
+        "value": 30,
+        "suffix": " min",
+        "label": "In the fridge before cutting",
+        "caption": "or ten in the freezer"
+      }
+    },
+    {
+      "narration": "Want to go further? Use a sharp knife, because a dull one crushes more cells. Cut the root end last, since it is packed with those compounds. And let a fan blow the gas away from you.",
+      "visual": {
+        "type": "bullets",
+        "heading": "Bonus tear-free tips",
+        "items": [
+          "Use a sharp knife",
+          "Cut the root last",
+          "Turn on a fan"
+        ],
+        "icons": [
+          "knife",
+          "onion",
+          "fan"
+        ]
+      }
+    },
+    {
+      "narration": "So next time an onion makes you cry, remember. It is not personal. It is chemistry. Chill it, and win. Follow for more everyday science.",
+      "visual": {
+        "type": "outro",
+        "icon": "snowflake",
+        "title": "Chill it. Win it.",
+        "subtitle": "Follow for more everyday science"
+      }
+    }
+  ]
+}
