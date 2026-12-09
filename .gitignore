@@ -6,3 +6,6 @@ jobs/mcp-*.json
 __pycache__/
 *.pyc
 .cloud-tmp/
+
+# third-party skill libraries (scripts/skills_setup.sh)
+vendor/

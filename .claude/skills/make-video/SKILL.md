@@ -34,3 +34,7 @@ and hand them the finished file.
    was used if the result says `kokoro`.
 
 Never introduce a paid API or GPU without asking first (see README "Costs").
+
+**Add-ons (optional).** A pixel-art effect can sit on top of any scene: `node scripts/pixelfx_overlay.mjs <effect-id>`
+(after `bash scripts/skills_setup.sh fetch pixelfx`) gives a transparent `overlay.webm`. If the user asks for a named
+art style use the `lemo-opuscar` skill instead; for a product or app promo use `video-shotcraft` (see `SKILLS_SETUP.md`).
