@@ -1,0 +1,25 @@
+[studio] stage 1/4: narration
+[tts] engine: edge
+[tts] chunk 1/9 -> 10.2s (ur-PK-AsadNeural)
+[tts] chunk 2/9 -> 9.1s (ur-PK-AsadNeural)
+[tts] chunk 3/9 -> 8.7s (ur-PK-AsadNeural)
+[tts] chunk 4/9 -> 14.8s (ur-PK-AsadNeural)
+[tts] chunk 5/9 -> 12.3s (ur-PK-AsadNeural)
+[tts] chunk 6/9 -> 11.4s (ur-PK-AsadNeural)
+[tts] chunk 7/9 -> 16.0s (ur-PK-AsadNeural)
+[tts] chunk 8/9 -> 9.7s (ur-PK-AsadNeural)
+[tts] chunk 9/9 -> 5.4s (ur-PK-AsadNeural)
+[studio] stage 2/4: timeline, captions, sound design
+[studio] composing music (inspiring)
+[studio] done in 33.8s -> /home/runner/work/ai-video-studio/ai-video-studio/result
+{
+  "title": "Jahaz Kaise Murta Hai",
+  "outdir": "/home/runner/work/ai-video-studio/ai-video-studio/result",
+  "duration": 95.87,
+  "engine": "edge",
+  "narration_wav": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.wav",
+  "narration_mp3": "/home/runner/work/ai-video-studio/ai-video-studio/result/narration.mp3",
+  "soundtrack": "/home/runner/work/ai-video-studio/ai-video-studio/result/soundtrack.wav",
+  "subtitles": "/home/runner/work/ai-video-studio/ai-video-studio/result/subtitles.srt",
+  "seconds": 33.8
+}
