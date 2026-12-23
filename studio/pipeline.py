@@ -9,7 +9,7 @@ Job file schema (see jobs/example.json):
   "music": {"mood": "calm|upbeat|inspiring|dramatic|tech|none", "volume": 0.16},
   "captions": true,
   "scenes": [
-    {"narration": "...", "visual": {"type": "title", ...}, "transition": "fade|slide|wipe", "sfx": "auto|none|whoosh|ding|..."}
+    {"narration": "...", "caption": "optional on-screen text if different (e.g. Roman Urdu)", "visual": {"type": "title", ...}, "transition": "fade|slide|wipe", "sfx": "auto|none|whoosh|ding|..."}
   ]
 }
 """
@@ -58,9 +58,33 @@ def f(sec: float) -> int:
 
 
 # ------------------------------------------------------------------ captions
-def build_captions(narr: dict, max_words: int = 7) -> list[dict]:
+def _wweights(toks: list[str]) -> np.ndarray:
+    return np.array([len(re.sub(r"\W", "", w)) + 2 + (4 if re.search(r"[.,;:!?]$", w) else 0) for w in toks], float)
+
+
+def _caption_words(text: str, chunks: list[dict]) -> list[dict]:
+    """Spread on-screen caption text (e.g. Roman Urdu for an Urdu voice) over a scene's spoken chunks,
+    skipping the pauses between chunks."""
+    toks = text.split()
+    spans = [(c["start"], c["end"]) for c in chunks]
+    lens = np.array([b - a for a, b in spans])
+    axis = np.concatenate([[0], np.cumsum(lens)])  # speech-only time axis
+
+    def to_abs(t: float) -> float:
+        k = min(int(np.searchsorted(axis, t, side="right")) - 1, len(spans) - 1)
+        return spans[k][0] + (t - axis[k])
+
+    w = _wweights(toks)
+    edges = np.concatenate([[0], np.cumsum(w)]) / w.sum() * axis[-1]
+    return [{"text": t, "start": f(LEAD + to_abs(edges[i])), "end": f(LEAD + to_abs(min(edges[i + 1], axis[-1] - 1e-6)))} for i, t in enumerate(toks)]
+
+
+def build_captions(narr: dict, max_words: int = 7, texts: list[str | None] | None = None) -> list[dict]:
     words = []
-    for sc in narr["scenes"]:
+    for si, sc in enumerate(narr["scenes"]):
+        if texts and si < len(texts) and texts[si]:
+            words += _caption_words(texts[si], sc["chunks"])
+            continue
         for ch in sc["chunks"]:
             toks = ch["text"].split()
             weights = np.array([len(re.sub(r"\W", "", w)) + 2 + (4 if re.search(r"[.,;:!?]$", w) else 0) for w in toks], float)
@@ -209,7 +233,7 @@ def produce(job: dict, outdir: Path | None = None, skip_render: bool = False) ->
 
     log("stage 2/4: timeline, captions, sound design")
     scenes, total, cues = build_timeline(job, narr)
-    captions = build_captions(narr)
+    captions = build_captions(narr, texts=[sc.get("caption") for sc in job["scenes"]])
     write_srt(captions, outdir / "subtitles.srt")
     theme = job.get("theme", "midnight")
     width, height = (1080, 1920) if job.get("format") in ("vertical", "reel", "9:16") else (1920, 1080)

@@ -286,7 +286,50 @@ def _fetch_kokoro() -> None:
         urllib.request.urlretrieve(base + f, MODELS / f)
 
 
-ENGINES = {"qwen3": Qwen3Local, "qwen3-remote": Qwen3Remote, "qwen3-space": Qwen3Space, "kokoro": Kokoro}
+# --------------------------------------------------------------------------- Microsoft Edge neural voices
+class EdgeTTS(Engine):
+    """Free Microsoft Edge read-aloud voices (no key). Covers languages Qwen3 lacks, e.g. Urdu:
+    ur-PK-AsadNeural (male), ur-PK-UzmaNeural (female). Set voice.edge_voice in the job."""
+
+    name = "edge"
+    deterministic = True
+    sample_rate = 24000
+
+    def __init__(self, spec: VoiceSpec):
+        self.spec = spec
+        self.voice = spec.extra.get("edge_voice", "ur-PK-AsadNeural")
+        self.rate = spec.extra.get("edge_rate", "+0%")
+
+    def _one(self, text: str) -> np.ndarray:
+        import asyncio
+        import subprocess
+        import tempfile
+
+        import edge_tts
+
+        proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+        with tempfile.TemporaryDirectory() as td:
+            mp3 = Path(td) / "c.mp3"
+            for attempt in range(4):
+                try:
+                    asyncio.run(edge_tts.Communicate(text, self.voice, rate=self.rate, proxy=proxy).save(str(mp3)))
+                    break
+                except Exception as e:
+                    if attempt == 3:
+                        raise
+                    _log(f"edge-tts retry ({type(e).__name__})")
+            pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp3), "-ac", "1", "-ar", str(self.sample_rate), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+        return np.frombuffer(pcm, dtype=np.float32).copy()
+
+    def synth(self, chunks: list[str], seed_offset: int = 0) -> list[np.ndarray]:
+        out = []
+        for i, text in enumerate(chunks):
+            out.append(self._one(text))
+            _log(f"chunk {i + 1}/{len(chunks)} -> {len(out[-1]) / self.sample_rate:.1f}s ({self.voice})")
+        return out
+
+
+ENGINES = {"qwen3": Qwen3Local, "qwen3-remote": Qwen3Remote, "qwen3-space": Qwen3Space, "kokoro": Kokoro, "edge": EdgeTTS}
 
 
 def load_engine(spec: VoiceSpec) -> Engine:

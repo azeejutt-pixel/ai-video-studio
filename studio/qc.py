@@ -40,7 +40,7 @@ def wer(ref: str, hyp: str) -> float:
 
 
 def expected_seconds(text: str) -> float:
-    return len(text.split()) / 2.5  # ~150 words per minute
+    return len(text.split()) / (2.5 if text.isascii() else 2.8)  # ~150 words per minute
 
 
 def duration_ok(seconds: float, text: str) -> bool:
@@ -75,7 +75,7 @@ def transcribe(audio: np.ndarray, sr: int) -> str | None:
 def assess(audio: np.ndarray, sr: int, text: str, max_wer: float = 0.3) -> dict:
     dur = len(audio) / sr
     res = {"seconds": round(dur, 2), "expected": round(expected_seconds(text), 2), "duration_ok": duration_ok(dur, text)}
-    hyp = transcribe(audio, sr)
+    hyp = transcribe(audio, sr) if text.isascii() else None  # English-only Whisper model
     if hyp is not None:
         res["transcript"] = hyp
         res["wer"] = round(wer(text, hyp), 3)

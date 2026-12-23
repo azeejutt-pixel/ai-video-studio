@@ -1,0 +1,123 @@
+{
+ "title": "Jahaz Kaise Murta Hai",
+ "format": "vertical",
+ "theme": "ocean",
+ "voice": {
+  "engine": "edge",
+  "edge_voice": "ur-PK-AsadNeural",
+  "edge_rate": "+0%"
+ },
+ "music": {
+  "mood": "inspiring",
+  "volume": 0.14
+ },
+ "captions": true,
+ "scenes": [
+  {
+   "narration": "جب گاڑی موڑ کاٹتی ہے تو سارا کام ٹائر کرتے ہیں۔ آپ اسٹیئرنگ گھماتے ہیں، ٹائر سڑک کو پکڑتے ہیں، اور سڑک گاڑی کو موڑ کی طرف دھکیل دیتی ہے۔",
+   "caption": "Jab gaari mor kaat'ti hai to saara kaam tyre karte hain. Aap steering ghumate hain, tyre sarak ko pakarte hain, aur sarak gaari ko mor ki taraf dhakel deti hai.",
+   "visual": {
+    "type": "diagram",
+    "diagram": "car",
+    "heading": "Gaari tyres se murti hai",
+    "force": "Grip"
+   }
+  },
+  {
+   "narration": "لیکن ہوائی جہاز کے پاس اوپر نہ ٹائر ہیں، نہ سڑک۔ صرف ہوا ہے۔ تو پھر اتنا بڑا جہاز مڑتا کیسے ہے؟",
+   "caption": "Lekin hawai jahaz ke paas upar na tyre hain, na sarak. Sirf hawa hai. To phir itna bara jahaz murta kaise hai?",
+   "visual": {
+    "type": "diagram",
+    "diagram": "sky",
+    "line1": "Na tyre.",
+    "line2": "Na sarak.",
+    "question": "To jahaz murta kaise hai?"
+   }
+  },
+  {
+   "narration": "اس کا راز ہے لفٹ۔ پروں کے اوپر سے تیزی سے گزرتی ہوا جہاز کو اوپر دھکیلتی ہے، اور اس کے وزن کو سنبھالتی ہے۔",
+   "caption": "Iska raaz hai lift. Paron ke upar se tezi se guzarti hawa jahaz ko upar dhakelti hai, aur uske wazan ko sambhalti hai.",
+   "visual": {
+    "type": "diagram",
+    "diagram": "lift",
+    "heading": "Par lift banate hain",
+    "lift": "Lift",
+    "weight": "Wazan"
+   }
+  },
+  {
+   "narration": "مڑنے کے لیے پائلٹ پروں کو جھکاتا ہے۔ اسے بینکنگ کہتے ہیں۔ اب لفٹ بھی ایک طرف جھک جاتی ہے۔ اس کا ایک حصہ جہاز کو اوپر تھامے رکھتا ہے، اور دوسرا حصہ جہاز کو موڑ کی طرف کھینچتا ہے۔",
+   "caption": "Murne ke liye pilot paron ko jhukata hai. Ise banking kehte hain. Ab lift bhi ek taraf jhuk jaati hai. Iska ek hissa jahaz ko upar thaame rakhta hai, aur doosra hissa jahaz ko mor ki taraf kheenchta hai.",
+   "visual": {
+    "type": "diagram",
+    "diagram": "bank",
+    "heading": "Paron ko jhukao",
+    "lift": "Lift",
+    "up": "Upar thaamta",
+    "side": "Morta hai",
+    "angleLabel": "bank angle"
+   }
+  },
+  {
+   "narration": "یہ جھکاؤ ایلیرونز سے آتا ہے، جو پروں کے کناروں پر چھوٹے فلیپس ہیں۔ ایک اوپر جاتا ہے، دوسرا نیچے۔ ایک پر اٹھتا ہے، دوسرا گرتا ہے، اور جہاز گھوم جاتا ہے۔",
+   "caption": "Yeh jhukao ailerons se aata hai, jo paron ke kinaron par chhote flaps hain. Ek upar jaata hai, doosra neeche. Ek par uthta hai, doosra girta hai, aur jahaz ghoom jaata hai.",
+   "visual": {
+    "type": "diagram",
+    "diagram": "ailerons",
+    "heading": "Ailerons jahaz ghumate hain",
+    "label": "Ailerons",
+    "upLabel": "Uthta",
+    "downLabel": "Girta"
+   }
+  },
+  {
+   "narration": "لیکن بینکنگ سے جہاز کی ناک غلط طرف مڑ سکتی ہے۔ اس لیے پائلٹ تھوڑا سا رڈر لگاتا ہے، جو دم پر لگا فلیپ ہے، تاکہ ناک آرام سے موڑ کی سمت میں رہے۔",
+   "caption": "Lekin banking se jahaz ki naak ghalat taraf mur sakti hai. Is liye pilot thora sa rudder lagata hai, jo dum par laga flap hai, taake naak aaraam se mor ki simt mein rahe.",
+   "visual": {
+    "type": "diagram",
+    "diagram": "rudder",
+    "heading": "Rudder se smooth turn",
+    "bad": "Naak bahar murti",
+    "good": "Smooth turn",
+    "label": "Rudder"
+   }
+  },
+  {
+   "narration": "اور چونکہ اب کچھ لفٹ ایک طرف لگ رہی ہے، پائلٹ اسٹک کو ہلکا سا پیچھے کھینچتا ہے۔ دم پر لگا ایلیویٹر ناک کو اوپر اٹھاتا ہے اور لفٹ بڑھاتا ہے، تاکہ جہاز نیچے نہ گرے۔ اسی لیے آپ کو سیٹ میں دباؤ محسوس ہوتا ہے۔",
+   "caption": "Aur chunke ab kuch lift ek taraf lag rahi hai, pilot stick ko halka sa peechhe kheenchta hai. Dum par laga elevator naak ko upar uthata hai aur lift barhata hai, taake jahaz neeche na gire. Isi liye aap ko seat mein dabao mehsoos hota hai.",
+   "visual": {
+    "type": "diagram",
+    "diagram": "elevator",
+    "heading": "Peechhe kheencho, lift barhao",
+    "lift": "Lift",
+    "more": "Zyada lift",
+    "label": "Elevator",
+    "seat": "Seat mein dabao"
+   }
+  },
+  {
+   "narration": "تو ہر موڑ ایک ٹیم ورک ہے۔ ایلیرونز سے جھکاؤ، رڈر سے توازن، تھوڑا سا پیچھے کھینچنا، اور کام ختم ہونے پر پروں کو سیدھا کر لینا۔",
+   "caption": "To har mor ek team work hai. Ailerons se jhukao, rudder se tawazun, thora sa peechhe kheenchna, aur kaam khatam hone par paron ko seedha kar lena.",
+   "visual": {
+    "type": "diagram",
+    "diagram": "fullturn",
+    "heading": "Poora turn",
+    "steps": [
+     "Jhukao",
+     "Rudder",
+     "Kheencho",
+     "Seedha karo"
+    ]
+   }
+  },
+  {
+   "narration": "گاڑی سڑک پر زور لگاتی ہے۔ ہوائی جہاز ہوا پر جھکتا ہے۔",
+   "caption": "Gaari sarak par zor lagati hai. Hawai jahaz hawa par jhukta hai.",
+   "visual": {
+    "type": "outro",
+    "title": "Jahaz hawa par jhukta hai",
+    "subtitle": "Tyres ki zaroorat nahi"
+   }
+  }
+ ]
+}

@@ -329,7 +329,7 @@ const LiftBank: React.FC<{ v: any; ctx: Ctx; bank: boolean }> = ({ v, ctx, bank 
       {bank && (
         <g opacity={ph(0.2, 0.4)}>
           <text x={cx} y={cy + 300} textAnchor="middle" fontFamily={HEAD} fontWeight={900} fontSize={72} fill={ctx.theme.text}>{Math.round(roll)}°</text>
-          <text x={cx} y={cy + 350} textAnchor="middle" fontFamily={BODY} fontWeight={600} fontSize={32} fill={ctx.theme.muted}>bank angle</text>
+          <text x={cx} y={cy + 350} textAnchor="middle" fontFamily={BODY} fontWeight={600} fontSize={32} fill={ctx.theme.muted}>{v.angleLabel ?? "bank angle"}</text>
         </g>
       )}
     </Stage>
